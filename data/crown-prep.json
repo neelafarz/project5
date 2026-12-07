@@ -2,26 +2,27 @@
   "id": "crown-prep",
   "title": "Crown prep",
   "engine": "procedure",
-  "status": "DRAFT, written by the Agent for the Developer to correct. Tools, order and wording are not yet checked by the Developer, a reviewer or a published source.",
+  "status": "DRAFT, steps follow the Developer's experience at a general dentistry office; not yet checked by a reviewer or a published source.",
   "guide": {
     "about": [
-      "A crown covers the whole visible part of a tooth. It is used when a tooth is cracked, heavily filled, weak after a root canal, or badly worn. In the crown prep visit the dentist shapes the tooth, records its shape, and places a temporary crown while the permanent crown is made."
+      "A crown covers the whole visible part of a tooth. It is used when a tooth is cracked, heavily filled, weak after a root canal, or badly worn. In the crown prep visit the dentist shapes the tooth, records its shape, and places a temporary crown while the permanent crown is made.",
+      "If the decay was deep, the dentist builds the tooth back up with filling material (a build-up) before finishing the prep. When the decay comes very close to the nerve, the dentist may first place a pulp cap, a protective liner over that spot. This varies by dentist and case."
     ],
     "before": [
-      "The dentist numbs the patient and, if needed, removes decay or an old filling. Then the crown prep procedure begins."
+      "Before the procedure begins, the assistant uses the shade guide to match the crown color to the shade the patient wants. The dentist reviews the tooth and the plan with the patient. Then the crown prep procedure begins."
     ],
     "stepsIntro": "The crown prep procedure, in order:",
     "after": [
-      "The impression or scan goes to a dental lab, which makes the permanent crown. The patient returns in a few weeks, when the temporary crown comes off and the permanent crown is tried in and seated (the crown seat procedure)."
+      "The final impression or scan goes to a dental lab, which makes the permanent crown. The patient returns in a few weeks, when the temporary crown comes off and the permanent crown is tried in and seated (the crown seat procedure). If the office makes crowns the same day, the permanent crown is made while the patient waits and the procedure moves straight into the crown seat."
     ]
   },
   "prompt": "Pass the correct next instrument to the dentist.",
-  "startScene": "crown-prep-numb",
+  "startScene": "crown-prep-start",
   "tray": [
     {
-      "id": "shade-guide",
-      "label": "Shade guide",
-      "image": "assets/tools/shade-guide.png"
+      "id": "preop-impression",
+      "label": "Pre-op impression material in a tray",
+      "image": "assets/tools/preop-impression.png"
     },
     {
       "id": "high-speed-handpiece",
@@ -34,23 +35,23 @@
       "image": "assets/tools/low-speed-handpiece.png"
     },
     {
+      "id": "buildup-material",
+      "label": "Build-up material",
+      "image": "assets/tools/buildup-material.png"
+    },
+    {
       "id": "cord-packer",
       "label": "Retraction cord and packing instrument",
       "image": "assets/tools/cord-packer.png"
     },
     {
-      "id": "impression",
-      "label": "Impression material in a tray (or digital scanner)",
-      "image": "assets/tools/impression.png"
-    },
-    {
-      "id": "bite-registration",
-      "label": "Bite registration material",
-      "image": "assets/tools/bite-registration.png"
+      "id": "final-impression",
+      "label": "Final impression material in a tray (or digital scanner)",
+      "image": "assets/tools/final-impression.png"
     },
     {
       "id": "provisional-material",
-      "label": "Provisional crown material in a matrix",
+      "label": "Provisional crown material",
       "image": "assets/tools/provisional-material.png"
     },
     {
@@ -66,13 +67,21 @@
   ],
   "steps": [
     {
-      "id": "shade",
-      "pick": "shade-guide",
+      "id": "preop",
+      "pick": "preop-impression",
       "hint": "",
-      "popup": "Many offices take the shade before the patient is numb, because the tooth dries out and looks lighter during the visit.",
       "result": {
-        "scene": "crown-prep-shade",
-        "message": "The dentist matches the tooth shade."
+        "scene": "crown-prep-preop-impression",
+        "message": "The pre-op impression is taken before the tooth is changed. It is used later to make the temporary crown."
+      }
+    },
+    {
+      "id": "numb",
+      "pick": null,
+      "result": {
+        "scene": "crown-prep-numb",
+        "message": "The dentist numbs the patient.",
+        "durationMs": 2000
       }
     },
     {
@@ -82,6 +91,17 @@
       "result": {
         "scene": "crown-prep-reduced",
         "message": "The dentist reduces the tooth on every side to make room for the crown.",
+        "durationMs": 2000
+      }
+    },
+    {
+      "id": "buildup",
+      "pick": "buildup-material",
+      "hint": "",
+      "popup": "Sometimes the decay is deep and reaches close to the nerve. The dentist may place a pulp cap first, a protective liner over the closest area, then do the build-up. Whether this is done, and what material is used, varies by dentist and case.",
+      "result": {
+        "scene": "crown-prep-buildup",
+        "message": "If the cavity went deep, the dentist builds the tooth back up so the crown has enough tooth to hold onto.",
         "durationMs": 2000
       }
     },
@@ -104,22 +124,13 @@
       }
     },
     {
-      "id": "impression",
-      "pick": "impression",
+      "id": "final-impression",
+      "pick": "final-impression",
       "hint": "",
-      "popup": "Offices differ: some take a digital scan and others take a physical impression.",
+      "popup": "Depending on the office, the dentist takes an impression or a digital scan for this part, in order to make the crown.",
       "result": {
-        "scene": "crown-prep-impression",
-        "message": "The impression or scan captures the prepared tooth and its neighbors."
-      }
-    },
-    {
-      "id": "bite",
-      "pick": "bite-registration",
-      "hint": "",
-      "result": {
-        "scene": "crown-prep-bite",
-        "message": "The bite registration records how the teeth meet."
+        "scene": "crown-prep-final-impression",
+        "message": "The final impression or scan captures the prepared tooth. It is used to make the permanent crown."
       }
     },
     {
@@ -128,7 +139,7 @@
       "hint": "",
       "result": {
         "scene": "crown-prep-provisional",
-        "message": "The dentist makes a temporary crown."
+        "message": "The assistant makes the temporary crown from the pre-op impression."
       }
     },
     {
@@ -158,5 +169,6 @@
         "message": "Checking the bite."
       }
     }
-  ]
+  ],
+  "instructions": "Before the procedure begins, the assistant uses the shade guide to match the crown color to the shade the patient wants."
 }
