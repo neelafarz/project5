@@ -106,6 +106,19 @@
         "h": 26,
         "rot": 90
       }
+    },
+    {
+      "id": "preop-impression-taken",
+      "label": "Pre-op impression (for the temporary crown)",
+      "image": "assets/tools/final-impression.png",
+      "layout": {
+        "x": 77,
+        "y": 34,
+        "h": 36,
+        "rot": -3
+      },
+      "appearsAfter": "preop",
+      "replaces": "preop-impression"
     }
   ],
   "steps": [
@@ -228,6 +241,15 @@
         "scene": "crown-prep-10-cord",
         "message": "Depending on the office, the dentist has you take an impression or a digital scan of the prepared tooth. It is used to make the crown.",
         "durationMs": 3000
+      }
+    },
+    {
+      "id": "provisional",
+      "pick": "preop-impression-taken",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-10-cord",
+        "message": "The assistant makes the temporary crown from the pre-op impression."
       }
     },
     {

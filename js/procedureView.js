@@ -74,6 +74,8 @@ export class ProcedureView {
       img.onerror = () => { img.remove(); label.hidden = false; };
       button.append(img, label);
       if (tool.layout) this.#place(button, tool.layout);
+      // A tool with `appearsAfter` (a step id) is not on the tray until that step is done.
+      button.classList.toggle('absent', Boolean(tool.appearsAfter));
       button.addEventListener('click', () => this.#onTap(tool.id));
       tray.append(button);
     }
@@ -198,8 +200,18 @@ export class ProcedureView {
     flyTo(this.#toolButton(toolId), closeUp ? this.slot('scene') : this.slot('hand'), this.screen, FLY_MS);
   }
 
+  // Puts on the tray any tool that appears after this step. If it `replaces` another tool, that tool leaves
+  // (for example the bitten impression takes the place of the empty tray that was just used).
+  #updateTrayAfter(stepId) {
+    for (const tool of this.data.tray.filter((t) => t.appearsAfter === stepId)) {
+      this.#toolButton(tool.id).classList.remove('absent');
+      if (tool.replaces) this.#toolButton(tool.replaces).classList.add('absent');
+    }
+  }
+
   #showResult() {
     const { result, popup } = this.run.step;
+    this.#updateTrayAfter(this.run.step.id);
     this.#setView(result.view);
     this.#setHand('working', result.hand);
     this.#setMessage(result.message || '');
