@@ -127,7 +127,13 @@ h2, h3 { font-weight: 800; }
 }
 .hand.working { top: var(--working-top); }
 .hand.working.drill { top: var(--drill-top); }
-.scene-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.scene-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; } /* the close-up fills the scene's width (no loose side edges) and is aligned on the teeth, which sit in the band of the picture between the ring and the gum line */
+/* Close-up: every picture is the same size and fixed in place, so changing pictures reads as one tooth changing.
+   The patient and hand zoom toward the mouth and fade while the close-up fades in, and the reverse zooms back out. */
+.patient, .hand { transition: opacity 0.6s ease, scale 0.6s ease; transform-origin: 50% 40%; }
+.scene-art { opacity: 0; scale: 0.8; transition: opacity 0.6s ease, scale 0.6s ease; }
+[data-slot="scene"].close .scene-art { opacity: 1; scale: 1; }
+[data-slot="scene"].close .patient, [data-slot="scene"].close .hand { opacity: 0; scale: 1.8; pointer-events: none; }
 .scene-label { position: absolute; right: 12px; top: 8px; margin: 0; font-size: 0.7rem; opacity: 0.5; }
 
 /* The tray: the Canva tray image (credited in research.md and Settings), with the tools lying on it. */

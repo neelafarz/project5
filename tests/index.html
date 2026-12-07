@@ -57,6 +57,12 @@
 
     // ---- Procedure engine (procedureRun.js) with composite-filling.json ----
     test('data has 12 timed steps', () => eq(timedSteps, 12));
+    test('lead pictures fit inside their step result', () => {
+      for (const { result } of data.steps) {
+        const lead = (result.lead ?? []).reduce((sum, f) => sum + f.ms, 0);
+        if (lead >= (result.durationMs ?? 700)) throw new Error(`${result.scene}: lead ${lead} ms leaves no time for the final picture`);
+      }
+    });
     test('perfect run (every pick at 0.5 s) scores 100', () => {
       const run = playRun(() => 500);
       eq(run.score(), 100); eq(run.points.length, 12);

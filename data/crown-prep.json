@@ -1,0 +1,162 @@
+{
+  "id": "crown-prep",
+  "title": "Crown prep",
+  "engine": "procedure",
+  "status": "DRAFT, written by the Agent for the Developer to correct. Tools, order and wording are not yet checked by the Developer, a reviewer or a published source.",
+  "guide": {
+    "about": [
+      "A crown covers the whole visible part of a tooth. It is used when a tooth is cracked, heavily filled, weak after a root canal, or badly worn. In the crown prep visit the dentist shapes the tooth, records its shape, and places a temporary crown while the permanent crown is made."
+    ],
+    "before": [
+      "The dentist numbs the patient and, if needed, removes decay or an old filling. Then the crown prep procedure begins."
+    ],
+    "stepsIntro": "The crown prep procedure, in order:",
+    "after": [
+      "The impression or scan goes to a dental lab, which makes the permanent crown. The patient returns in a few weeks, when the temporary crown comes off and the permanent crown is tried in and seated (the crown seat procedure)."
+    ]
+  },
+  "prompt": "Pass the correct next instrument to the dentist.",
+  "startScene": "crown-prep-numb",
+  "tray": [
+    {
+      "id": "shade-guide",
+      "label": "Shade guide",
+      "image": "assets/tools/shade-guide.png"
+    },
+    {
+      "id": "high-speed-handpiece",
+      "label": "High-speed handpiece with diamond bur",
+      "image": "assets/tools/high-speed-handpiece.png"
+    },
+    {
+      "id": "low-speed-handpiece",
+      "label": "Low-speed handpiece with finishing bur",
+      "image": "assets/tools/low-speed-handpiece.png"
+    },
+    {
+      "id": "cord-packer",
+      "label": "Retraction cord and packing instrument",
+      "image": "assets/tools/cord-packer.png"
+    },
+    {
+      "id": "impression",
+      "label": "Impression material in a tray (or digital scanner)",
+      "image": "assets/tools/impression.png"
+    },
+    {
+      "id": "bite-registration",
+      "label": "Bite registration material",
+      "image": "assets/tools/bite-registration.png"
+    },
+    {
+      "id": "provisional-material",
+      "label": "Provisional crown material in a matrix",
+      "image": "assets/tools/provisional-material.png"
+    },
+    {
+      "id": "temporary-cement",
+      "label": "Temporary cement",
+      "image": "assets/tools/temporary-cement.png"
+    },
+    {
+      "id": "articulating-paper",
+      "label": "Articulating paper",
+      "image": "assets/tools/articulating-paper.png"
+    }
+  ],
+  "steps": [
+    {
+      "id": "shade",
+      "pick": "shade-guide",
+      "hint": "",
+      "popup": "Many offices take the shade before the patient is numb, because the tooth dries out and looks lighter during the visit.",
+      "result": {
+        "scene": "crown-prep-shade",
+        "message": "The dentist matches the tooth shade."
+      }
+    },
+    {
+      "id": "reduce",
+      "pick": "high-speed-handpiece",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-reduced",
+        "message": "The dentist reduces the tooth on every side to make room for the crown.",
+        "durationMs": 2000
+      }
+    },
+    {
+      "id": "refine",
+      "pick": "low-speed-handpiece",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-refined",
+        "message": "The dentist smooths the tooth and refines the margin."
+      }
+    },
+    {
+      "id": "cord",
+      "pick": "cord-packer",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-cord",
+        "message": "Retraction cord is packed around the tooth to expose the margin."
+      }
+    },
+    {
+      "id": "impression",
+      "pick": "impression",
+      "hint": "",
+      "popup": "Offices differ: some take a digital scan and others take a physical impression.",
+      "result": {
+        "scene": "crown-prep-impression",
+        "message": "The impression or scan captures the prepared tooth and its neighbors."
+      }
+    },
+    {
+      "id": "bite",
+      "pick": "bite-registration",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-bite",
+        "message": "The bite registration records how the teeth meet."
+      }
+    },
+    {
+      "id": "provisional",
+      "pick": "provisional-material",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-provisional",
+        "message": "The dentist makes a temporary crown."
+      }
+    },
+    {
+      "id": "trim",
+      "pick": null,
+      "result": {
+        "scene": "crown-prep-trimmed",
+        "message": "The dentist trims and polishes the temporary crown.",
+        "durationMs": 2000
+      }
+    },
+    {
+      "id": "cement",
+      "pick": "temporary-cement",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-cemented",
+        "message": "The temporary crown is cemented on."
+      }
+    },
+    {
+      "id": "check",
+      "pick": "articulating-paper",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-checked",
+        "message": "Checking the bite."
+      }
+    }
+  ]
+}

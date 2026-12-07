@@ -31,6 +31,7 @@ export class ProcedureView {
   start() {
     this.#buildTray();
     this.#chooseCast();
+    this.#preloadScenes();
     this.#setScene(this.data.startScene);
     this.run.start(performance.now());
     this.#showStep();
@@ -126,12 +127,33 @@ export class ProcedureView {
     hand.classList.toggle('drill', state === 'working' && variant === 'drill'); // the drill hand has its own height
   }
 
+  // Loads every close-up picture up front, so a picture never pops in late between two steps.
+  #preloadScenes() {
+    this.preloaded = [];
+    for (const { result } of this.data.steps) {
+      for (const name of [...(result.lead ?? []).map((frame) => frame.scene), result.scene]) {
+        const img = new Image();
+        img.src = `assets/scenes/${name}.png`;
+        this.preloaded.push(img);
+      }
+    }
+  }
+
   #setScene(scene) {
     const art = this.screen.querySelector('.scene-art');
+    const label = this.screen.querySelector('.scene-label');
     art.hidden = false;
-    art.onerror = () => { art.hidden = true; }; // no image yet: the placeholder shows
+    label.hidden = false;
+    art.onload = () => { label.hidden = true; }; // a real picture needs no stand-in label
+    art.onerror = () => { art.hidden = true; }; // no image yet: the placeholder label shows
     art.src = `assets/scenes/${scene}.png`;
-    this.screen.querySelector('.scene-label').textContent = scene;
+    label.textContent = scene;
+  }
+
+  // 'close' zooms into the mouth and shows the close-up pictures; 'wide' zooms back out to the patient and hand.
+  // CSS does the zoom and crossfade (the .close class on the scene).
+  #setView(view) {
+    if (view) this.slot('scene').classList.toggle('close', view === 'close');
   }
 
   #setMessage(text) {
@@ -140,6 +162,7 @@ export class ProcedureView {
 
   // Sets up the screen for the step the run just entered.
   #showStep() {
+    this.#setView(this.run.step.view); // a step may zoom the view in or out as it begins
     // While waiting for a pick the box tells the player what to do; a result step sets its own message.
     this.#setMessage(this.run.phase === 'pick' ? (this.data.prompt ?? '') : '');
     if (this.run.phase === 'pick') {
@@ -170,14 +193,24 @@ export class ProcedureView {
 
   // The tool flies from the tray to the dentist's hand.
   #flyToHand(toolId) {
-    flyTo(this.#toolButton(toolId), this.slot('hand'), this.screen, FLY_MS);
+    // In the close-up the hand is out of view, so the tool flies to the mouth (the scene's center).
+    const closeUp = this.slot('scene').classList.contains('close');
+    flyTo(this.#toolButton(toolId), closeUp ? this.slot('scene') : this.slot('hand'), this.screen, FLY_MS);
   }
 
   #showResult() {
     const { result, popup } = this.run.step;
+    this.#setView(result.view);
     this.#setHand('working', result.hand);
-    this.#setScene(result.scene);
     this.#setMessage(result.message || '');
+    // Lead pictures show first (the tool at work), then the scene itself stays as the lasting picture.
+    let delay = 0;
+    for (const frame of result.lead ?? []) {
+      this.#later(() => this.#setScene(frame.scene), delay);
+      delay += frame.ms;
+    }
+    if (delay === 0) this.#setScene(result.scene);
+    else this.#later(() => this.#setScene(result.scene), delay);
     if (popup) this.#showPopup(popup);
   }
 

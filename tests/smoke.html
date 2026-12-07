@@ -55,7 +55,11 @@
       $('[data-screen="opening"] .disclaimer').textContent === app.disclaimer);
 
     $('[data-goto="procedures"]').click();
-    check('Procedures guide lists the filling steps', visible('procedures') && $$('[data-slot="guide"] ol li').length === filling.steps.length);
+    check('Procedures guide lists the filling steps', visible('procedures') && $$('[data-slot="guide"] ol')[0].children.length === filling.steps.length);
+    const crownPrep = await (await fetch('../data/crown-prep.json')).json();
+    check('Procedures guide also lists the crown prep steps, though it is not playable yet',
+      $$('[data-slot="guide"] ol')[1].children.length === crownPrep.steps.length
+      && $$('.tile').find((t) => t.textContent.startsWith('Crown Prep')).disabled);
     check('Procedures guide explains both sterilization bins and the technique',
       $$('[data-slot="guide"] h4').length === 3 && $$('[data-slot="guide"] ul li').length >= 10 + 3);
     $('[data-screen="procedures"] [data-goto="opening"]').click();
@@ -118,10 +122,13 @@
     await wait(700);
     check('flying clone removed after landing', $$('.flying').length === 0);
     check('matrix popup shows', popupOpen(), `("${$('[data-slot="popup"] p').textContent}")`);
-    check('scene changed', $('.scene-label').textContent === 'matrix-placed');
+    check('the view zooms in, starting on the bare prepped tooth',
+      $('[data-slot="scene"]').classList.contains('close') && $('.scene-art').src.includes('filling-01-prepped'));
     check('the patient picture loaded', $('.patient').complete && $('.patient').naturalWidth > 0);
     check('the dentist switches to the working hand while working', $('[data-slot="hand"]').src.includes('hand-working'));
     await wait(3000);
+    check('the matrix picture then stays as the lasting close-up', $('.scene-art').src.includes('filling-02-matrix') && $('.scene-art').complete && $('.scene-art').naturalWidth > 0);
+    check('the patient and hand have faded out in the close-up', getComputedStyle($('.patient')).opacity === '0');
     check('cannot advance while the popup is open', !toolsEnabled());
     $('[data-slot="popup"] button').click();
     await wait(300);

@@ -113,7 +113,7 @@ function buildSelection() {
   }
 }
 
-// Provisional: the Procedures button is the study guide. Each built mode shows its background text
+// Provisional: the Procedures button is the study guide. Each mode with a data file shows its background text
 // (the optional "guide" block in its data file) around content drawn from the game data itself.
 const el = (tag, text) => {
   const node = document.createElement(tag);
@@ -152,7 +152,8 @@ async function buildGuide() {
   const holder = $('[data-slot="guide"]');
   holder.replaceChildren();
   const builders = { procedure: procedureGuide, sort: sortGuide };
-  for (const mode of app.modes.filter((m) => isPlayable(m))) {
+  // A mode with a data file shows its guide even before it is playable, so the steps can be read while the art is made.
+  for (const mode of app.modes.filter((m) => m.data)) {
     const data = await loadJson(mode.data);
     holder.append(el('h3', mode.title), ...builders[mode.engine](data),
       ...(data.guide?.sources ? [el('p', data.guide.sources)] : []));

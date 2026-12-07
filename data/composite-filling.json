@@ -114,8 +114,16 @@
       "hint": "",
       "popup": "Matrix preference depends on the doctor and the case.",
       "result": {
-        "scene": "matrix-placed",
-        "message": ""
+        "scene": "filling-02-matrix",
+        "message": "",
+        "lead": [
+          {
+            "scene": "filling-01-prepped",
+            "ms": 700
+          }
+        ],
+        "durationMs": 1400,
+        "view": "close"
       }
     },
     {
@@ -123,9 +131,15 @@
       "pick": "etchant",
       "hint": "",
       "result": {
-        "scene": "tooth-etched",
+        "scene": "filling-04-rinsed",
         "message": "Etching and rinsing happen automatically.",
-        "durationMs": 2000
+        "durationMs": 2000,
+        "lead": [
+          {
+            "scene": "filling-03-etchant",
+            "ms": 1000
+          }
+        ]
       }
     },
     {
@@ -133,9 +147,15 @@
       "pick": "bonding",
       "hint": "",
       "result": {
-        "scene": "tooth-bonded",
+        "scene": "filling-06-bonded",
         "message": "Bonding and air-thinning happen automatically.",
-        "durationMs": 2000
+        "durationMs": 2000,
+        "lead": [
+          {
+            "scene": "filling-05-bonding-brush",
+            "ms": 1000
+          }
+        ]
       }
     },
     {
@@ -143,10 +163,16 @@
       "pick": "curing-light",
       "hint": "",
       "result": {
-        "scene": "bond-cured",
+        "scene": "filling-08-bond-cured",
         "message": "Curing time depends on the doctor and the material.",
         "durationMs": 3000,
-        "wait": true
+        "wait": true,
+        "lead": [
+          {
+            "scene": "filling-07-bond-light",
+            "ms": 2000
+          }
+        ]
       }
     },
     {
@@ -154,7 +180,7 @@
       "pick": "composite-dispenser",
       "hint": "",
       "result": {
-        "scene": "composite-dispensed-1"
+        "scene": "filling-09-dispense-1"
       }
     },
     {
@@ -162,7 +188,14 @@
       "pick": "placement-instrument",
       "hint": "",
       "result": {
-        "scene": "composite-base-layer"
+        "scene": "filling-11-base-layer",
+        "lead": [
+          {
+            "scene": "filling-10-place-1",
+            "ms": 700
+          }
+        ],
+        "durationMs": 1400
       }
     },
     {
@@ -170,10 +203,16 @@
       "pick": "curing-light",
       "hint": "",
       "result": {
-        "scene": "base-layer-cured",
+        "scene": "filling-13-base-cured",
         "message": "Curing time depends on the doctor and the material.",
         "durationMs": 3000,
-        "wait": true
+        "wait": true,
+        "lead": [
+          {
+            "scene": "filling-12-base-light",
+            "ms": 2000
+          }
+        ]
       }
     },
     {
@@ -181,7 +220,7 @@
       "pick": "composite-dispenser",
       "hint": "",
       "result": {
-        "scene": "composite-dispensed-2"
+        "scene": "filling-14-dispense-2"
       }
     },
     {
@@ -189,7 +228,14 @@
       "pick": "placement-instrument",
       "hint": "",
       "result": {
-        "scene": "composite-built-up"
+        "scene": "filling-16-built-up",
+        "lead": [
+          {
+            "scene": "filling-15-place-2",
+            "ms": 700
+          }
+        ],
+        "durationMs": 1400
       }
     },
     {
@@ -197,17 +243,23 @@
       "pick": "curing-light",
       "hint": "",
       "result": {
-        "scene": "build-up-cured",
+        "scene": "filling-16-built-up",
         "message": "Curing time depends on the doctor and the material.",
         "durationMs": 3000,
-        "wait": true
+        "wait": true,
+        "lead": [
+          {
+            "scene": "filling-17-build-light",
+            "ms": 2000
+          }
+        ]
       }
     },
     {
       "id": "remove-matrix",
       "pick": null,
       "result": {
-        "scene": "matrix-removed",
+        "scene": "filling-18-finished",
         "message": "The dentist removes the matrix and wedges.",
         "durationMs": 2000
       }
@@ -219,7 +271,8 @@
       "result": {
         "scene": "contacts-checked",
         "message": "Checking the contacts."
-      }
+      },
+      "view": "wide"
     },
     {
       "id": "bite",
