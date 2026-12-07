@@ -132,7 +132,7 @@
       "hint": "",
       "result": {
         "scene": "filling-04-rinsed",
-        "message": "Etching and rinsing happen automatically.",
+        "message": "The dentist applies the etchant and rinses it off.",
         "durationMs": 2000,
         "lead": [
           {
@@ -148,7 +148,7 @@
       "hint": "",
       "result": {
         "scene": "filling-06-bonded",
-        "message": "Bonding and air-thinning happen automatically.",
+        "message": "The dentist applies the bonding agent and air-thins it.",
         "durationMs": 2000,
         "lead": [
           {
