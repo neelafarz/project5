@@ -25,16 +25,6 @@
       "image": "assets/tools/preop-impression.png"
     },
     {
-      "id": "high-speed-handpiece",
-      "label": "High-speed handpiece with diamond bur",
-      "image": "assets/tools/high-speed-handpiece.png"
-    },
-    {
-      "id": "low-speed-handpiece",
-      "label": "Low-speed handpiece with finishing bur",
-      "image": "assets/tools/low-speed-handpiece.png"
-    },
-    {
       "id": "buildup-material",
       "label": "Build-up material",
       "image": "assets/tools/buildup-material.png"
@@ -86,8 +76,7 @@
     },
     {
       "id": "reduce",
-      "pick": "high-speed-handpiece",
-      "hint": "",
+      "pick": null,
       "result": {
         "scene": "crown-prep-02-reduced",
         "message": "The dentist reduces the tooth on every side to make room for the crown.",
@@ -120,8 +109,7 @@
     },
     {
       "id": "refine",
-      "pick": "low-speed-handpiece",
-      "hint": "",
+      "pick": null,
       "result": {
         "scene": "crown-prep-06-refined",
         "message": "The dentist smooths the tooth and refines the margin.",
@@ -131,7 +119,7 @@
             "ms": 700
           }
         ],
-        "durationMs": 1400
+        "durationMs": 2000
       }
     },
     {

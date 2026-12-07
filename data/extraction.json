@@ -53,11 +53,6 @@
       "id": "cotton-pliers",
       "label": "Cotton pliers",
       "image": "assets/sort/cotton-pliers.png"
-    },
-    {
-      "id": "high-speed-handpiece",
-      "label": "High-speed handpiece",
-      "image": "assets/sort/high-speed-handpiece.png"
     }
   ],
   "steps": [
