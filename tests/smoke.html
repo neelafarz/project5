@@ -90,6 +90,11 @@
     $('[data-screen="tools"] [data-goto="opening"]').click();
     $('[data-goto="settings"]').click();
     check('Settings opens', visible('settings'));
+    check('Settings lists the credits, then a Future developments section with the kids game plan',
+      $$('[data-slot="credits"] li').length === app.credits.length
+      && [...$$('[data-screen="settings"] h3')].map((h) => h.textContent).join() === 'Credits,Future developments'
+      && $$('[data-slot="future"] li').map((li) => li.textContent).join() === app.futureDevelopments.join()
+      && app.futureDevelopments[0].includes('kids') && app.futureDevelopments[0].includes('brushing and flossing'));
     $('[data-screen="settings"] [data-goto="opening"]').click();
 
     $('[data-goto="selection"]').click();

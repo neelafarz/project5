@@ -91,13 +91,19 @@ function buildVolumeSliders() {
   }
 }
 
-function buildCredits() {
-  const list = $('[data-slot="credits"]');
-  list.replaceChildren(...(app.credits ?? []).map((text) => {
+// Fills a <ul data-slot="..."> with one line of text per list item.
+function fillTextList(slot, texts = []) {
+  $(`[data-slot="${slot}"]`).replaceChildren(...texts.map((text) => {
     const item = document.createElement('li');
     item.textContent = text;
     return item;
   }));
+}
+
+// The Credits and Future developments lists at the bottom of Settings.
+function buildCredits() {
+  fillTextList('credits', app.credits);
+  fillTextList('future', app.futureDevelopments);
 }
 
 function buildSelection() {
