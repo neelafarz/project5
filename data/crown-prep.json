@@ -14,7 +14,16 @@
     "stepsIntro": "The crown prep procedure, in order:",
     "after": [
       "The final impression or scan is used to make the crown. Depending on the office, the dentist either has a temporary crown made for the patient or makes the crown the same day. With a temporary crown, the impression or scan goes to a dental lab, and the patient returns in a few weeks to have the temporary crown removed and the permanent crown tried in and seated (the crown seat procedure). With a same-day crown, the permanent crown is made while the patient waits and the procedure moves straight into the crown seat."
-    ]
+    ],
+    "sources": {
+      "note": "Further reading from trusted sources. They describe the procedure in general. The steps in this game follow the Developer's experience at a general dentistry office, and offices and dentists differ.",
+      "links": [
+        {
+          "title": "JADA patient page: Wearing a crown",
+          "url": "https://jada.ada.org/article/S0002-8177(21)00616-4/fulltext"
+        }
+      ]
+    }
   },
   "prompt": "Pass the correct next instrument to the dentist.",
   "startScene": "crown-prep-start",
@@ -158,6 +167,15 @@
         ],
         "view": "close",
         "durationMs": 3500
+      }
+    },
+    {
+      "id": "etch-bond",
+      "pick": null,
+      "result": {
+        "scene": "crown-prep-03-reduced",
+        "message": "The dentist etches, rinses, applies the bonding agent and light-cures it.",
+        "durationMs": 3000
       }
     },
     {

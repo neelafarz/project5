@@ -13,7 +13,20 @@
     "stepsIntro": "The filling procedure, in order:",
     "after": [
       "After the filling is placed and cured, the dentist polishes it and smooths it out if needed. Then the procedure is complete."
-    ]
+    ],
+    "sources": {
+      "note": "Further reading from trusted sources. They describe the procedure in general. The steps in this game follow the Developer's experience at a general dentistry office, and offices and dentists differ.",
+      "links": [
+        {
+          "title": "ADA MouthHealthy: Fillings (Tooth-Colored)",
+          "url": "https://www.mouthhealthy.org/en/all-topics-a-z/fillings-tooth-colored"
+        },
+        {
+          "title": "JADA patient page: Tooth-colored fillings",
+          "url": "https://jada.ada.org/article/S0002-8177(14)63572-8/fulltext"
+        }
+      ]
+    }
   },
   "prompt": "Pass the correct next instrument to the dentist.",
   "startScene": "tooth-prepared-isolated",

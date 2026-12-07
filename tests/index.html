@@ -22,6 +22,7 @@
     const sort = await (await fetch('../data/sterilization.json')).json();
     const crown = await (await fetch('../data/crown-prep.json')).json();
     const extraction = await (await fetch('../data/extraction.json')).json();
+    const toolList = (await (await fetch('../data/tools.json')).json()).tools;
     const timedSteps = data.steps.filter((s) => s.pick).length;
 
     // Plays a whole run. `pickAt(step)` gives the ms after the step began to tap, or null to time out.
@@ -59,6 +60,12 @@
 
     // ---- Procedure engine (procedureRun.js) with composite-filling.json ----
     test('data has 12 timed steps', () => eq(timedSteps, 12));
+    test('every tool or sort picture the game uses is on the Tools list', () => {
+      const listed = new Set(toolList.map((t) => t.image));
+      const used = [...data.tray, ...crown.tray, ...extraction.tray, ...sort.items, ...sort.bins].map((t) => t.image);
+      const missing = [...new Set(used)].filter((image) => !listed.has(image));
+      if (missing.length) throw new Error(`not on the Tools list: ${missing.join(', ')}`);
+    });
     test('lead pictures fit inside their step result', () => {
       for (const { result } of [...data.steps, ...crown.steps, ...extraction.steps]) {
         const lead = (result.lead ?? []).reduce((sum, f) => sum + f.ms, 0);

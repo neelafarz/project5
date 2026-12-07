@@ -91,6 +91,12 @@ h2, h3 { font-weight: 800; }
 /* ---- Procedures guide ---- */
 [data-slot="guide"] li { margin-bottom: 4px; }
 
+/* ---- Tools list: a picture on the left, the name and use on the right ---- */
+.tool-card { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 14px; border-radius: 22px; box-shadow: var(--press); }
+.tool-card img { flex: none; width: 72px; height: 96px; object-fit: contain; }
+.tool-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.tool-card p { margin: 0; font-size: 0.9rem; line-height: 1.35; }
+
 /* ---- Game (hooks used by js/procedureView.js) ---- */
 [data-screen="game"] header { justify-content: space-between; }
 [data-slot="timer"] { margin: 0; font-size: 1.2rem; font-weight: 800; text-align: center; flex: 1; }

@@ -1,0 +1,173 @@
+{
+  "status": "DRAFT, descriptions written by the Agent for the Developer to correct. They are not yet checked by a reviewer or a published source.",
+  "tools": [
+    {
+      "id": "matrix-wedges",
+      "label": "Matrix system and wedges",
+      "image": "assets/tools/matrix-wedges.png",
+      "use": "A thin band (the matrix) wraps around the tooth to act as a temporary wall for the filling. Small wedges hold it snug against the tooth and protect the gum."
+    },
+    {
+      "id": "etchant",
+      "label": "Etchant syringe",
+      "image": "assets/tools/etchant.png",
+      "use": "Gel that slightly roughens the tooth surface so the bonding agent can hold on. It is rinsed off afterward."
+    },
+    {
+      "id": "bonding",
+      "label": "Bonding agent with microbrush",
+      "image": "assets/tools/bonding.png",
+      "use": "A liquid adhesive that is brushed onto the prepared tooth so the filling sticks to it. The microbrush is a tiny disposable brush."
+    },
+    {
+      "id": "curing-light",
+      "label": "Curing light",
+      "image": "assets/tools/curing-light.png",
+      "use": "A handheld blue light that hardens (cures) the bonding agent, the filling material and the build-up material."
+    },
+    {
+      "id": "composite-dispenser",
+      "label": "Composite dispenser",
+      "image": "assets/tools/composite-dispenser.png",
+      "use": "Delivers tooth-colored filling material (composite) into the tooth in small amounts."
+    },
+    {
+      "id": "placement-instrument",
+      "label": "Composite placement instrument",
+      "image": "assets/tools/placement-instrument.png",
+      "use": "A hand instrument that pushes and shapes the filling material inside the tooth before it is cured."
+    },
+    {
+      "id": "floss",
+      "label": "Floss",
+      "image": "assets/tools/floss.png",
+      "use": "Checks the contacts: that a new filling or crown touches the neighboring teeth correctly and no extra material is left between them."
+    },
+    {
+      "id": "articulating-paper",
+      "label": "Articulating paper",
+      "image": "assets/tools/articulating-paper.png",
+      "use": "Thin colored paper the patient bites on. The marks it leaves show where the teeth touch, so the dentist can adjust the bite."
+    },
+    {
+      "id": "buildup-material",
+      "label": "Build-up material",
+      "image": "assets/tools/buildup-material.png",
+      "use": "Tooth-colored material used to rebuild a tooth that is missing structure, so it has enough tooth left to hold a crown."
+    },
+    {
+      "id": "preop-impression",
+      "label": "Pre-op impression material in a tray",
+      "image": "assets/tools/preop-impression.png",
+      "use": "Soft material in a tray that is pressed onto the teeth before treatment to copy their original shape. Once taken, it is used to make the temporary crown."
+    },
+    {
+      "id": "preop-impression-taken",
+      "label": "Pre-op impression (after it is taken)",
+      "image": "assets/tools/final-impression.png",
+      "use": "The same tray after it has been pressed onto the teeth. It holds the impression of the original tooth shape, and the assistant uses it to make the temporary crown."
+    },
+    {
+      "id": "retraction-cord",
+      "label": "Retraction cord",
+      "image": "assets/tools/retraction-cord.png",
+      "use": "A thin cord packed around the prepared tooth to gently push the gum back and keep the area dry, so the edge of the tooth shows for the impression or scan."
+    },
+    {
+      "id": "cord-packer",
+      "label": "Cord packing instrument",
+      "image": "assets/tools/cord-packer.png",
+      "use": "A double-ended hand instrument that tucks the retraction cord into the small space between the tooth and the gum."
+    },
+    {
+      "id": "temporary-cement",
+      "label": "Temporary cement",
+      "image": "assets/tools/temporary-cement.png",
+      "use": "A weak cement, mixed from a base and a catalyst, that holds the temporary crown on while still letting it come off easily later."
+    },
+    {
+      "id": "explorer",
+      "label": "Explorer",
+      "image": "assets/sort/explorer.png",
+      "use": "A pointed hand instrument used to feel the tooth surface for decay and rough spots. It can also check whether an area is numb."
+    },
+    {
+      "id": "elevator",
+      "label": "Elevator",
+      "image": "assets/sort/elevator.png",
+      "use": "A hand instrument that slides between the tooth and the bone to loosen a tooth before it is removed."
+    },
+    {
+      "id": "extraction-forceps",
+      "label": "Extraction forceps",
+      "image": "assets/sort/extraction-forceps.png",
+      "use": "Pliers-like instruments shaped to grip a tooth and lift it out after it has been loosened."
+    },
+    {
+      "id": "curette",
+      "label": "Surgical curette",
+      "image": "assets/tools/curette.png",
+      "use": "A spoon-shaped instrument used to clean out the socket after a tooth has been removed."
+    },
+    {
+      "id": "gauze",
+      "label": "Gauze",
+      "image": "assets/tools/gauze.png",
+      "use": "Soft, absorbent squares. The patient bites down on them to press on the area and slow the bleeding."
+    },
+    {
+      "id": "dental-mirror",
+      "label": "Mouth mirror",
+      "image": "assets/sort/dental-mirror.png",
+      "use": "A small mirror on a handle that lets the dentist see hard-to-reach surfaces and holds back the cheek or tongue."
+    },
+    {
+      "id": "cotton-pliers",
+      "label": "Cotton pliers",
+      "image": "assets/sort/cotton-pliers.png",
+      "use": "Tweezer-like pliers that carry small items, such as cotton rolls and gauze, to and from the mouth."
+    },
+    {
+      "id": "high-speed-handpiece",
+      "label": "High-speed handpiece",
+      "image": "assets/sort/high-speed-handpiece.png",
+      "use": "The air-driven drill that spins very fast with a water spray. With a bur on the end it removes decay and shapes teeth."
+    },
+    {
+      "id": "low-speed-handpiece",
+      "label": "Low-speed handpiece",
+      "image": "assets/sort/low-speed-handpiece.png",
+      "use": "A slower handpiece used for finishing and refining, and it can hold attachments such as a prophy angle."
+    },
+    {
+      "id": "prophy-angle",
+      "label": "Prophy angle",
+      "image": "assets/sort/prophy-angle.png",
+      "use": "An attachment for the low-speed handpiece that holds a rubber cup for polishing the teeth."
+    },
+    {
+      "id": "ultrasonic-scaler",
+      "label": "Ultrasonic scaler",
+      "image": "assets/sort/ultrasonic-scaler.png",
+      "use": "Uses fast vibrations and water to break up and remove plaque and tartar from the teeth."
+    },
+    {
+      "id": "bur-block",
+      "label": "Bur block",
+      "image": "assets/sort/bur-block.png",
+      "use": "A holder that keeps dental burs, the cutting tips that go in the handpieces, organized and ready to be sterilized."
+    },
+    {
+      "id": "ultrasonic-cleaner",
+      "label": "Ultrasonic cleaner",
+      "image": "assets/bins/ultrasonic-cleaner.png",
+      "use": "A machine that uses sound waves in a cleaning solution to shake debris off dirty instruments before they are sterilized."
+    },
+    {
+      "id": "heat-sterilization",
+      "label": "Heat sterilization",
+      "image": "assets/bins/heat-sterilization.png",
+      "use": "A machine (an autoclave) that uses steam under pressure to kill germs on cleaned instruments, usually sealed in sterile bags."
+    }
+  ]
+}

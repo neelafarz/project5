@@ -49,8 +49,8 @@
     const picks = filling.steps.filter((s) => s.pick).map((s) => s.pick);
 
     // ---- Opening, selection, intro ----
-    check('opening screen shows first with Begin, Procedures, Settings',
-      visible('opening') && $$('[data-screen="opening"] button').map((b) => b.textContent).join() === 'Begin,Procedures,Settings');
+    check('opening screen shows first with Begin, Procedures, Tools, Settings',
+      visible('opening') && $$('[data-screen="opening"] button').map((b) => b.textContent).join() === 'Begin,Procedures,Tools,Settings');
     check('disclaimer on the home page matches word for word',
       $('[data-screen="opening"] .disclaimer').textContent === app.disclaimer);
 
@@ -62,8 +62,21 @@
       $$('[data-slot="guide"] ol')[1].children.length === crownPrep.steps.length
       && $$('[data-slot="guide"] ol')[2].children.length === extraction.steps.length);
     check('Procedures guide explains both sterilization bins and the technique',
-      $$('[data-slot="guide"] h4').length === 3 && $$('[data-slot="guide"] ul li').length >= 10 + 3);
+      $$('[data-slot="guide"] h4').filter((h) => h.textContent !== 'Sources').length === 3
+      && $$('[data-slot="guide"] ul li').length >= 10 + 3);
+    const sourceLinks = $$('[data-slot="guide"] a');
+    check('every guide ends with Sources, and every link is a web address that opens in a new tab',
+      $$('[data-slot="guide"] h4').filter((h) => h.textContent === 'Sources').length === 4
+      && sourceLinks.length >= 8
+      && sourceLinks.every((a) => a.href.startsWith('https://') && a.target === '_blank' && a.textContent.length > 0));
     $('[data-screen="procedures"] [data-goto="opening"]').click();
+    $('[data-goto="tools"]').click();
+    const toolCards = $$('[data-slot="tools"] .tool-card');
+    const toolList = (await (await fetch('../data/tools.json')).json()).tools;
+    check('Tools screen shows a picture, a name and a use for every tool',
+      visible('tools') && toolCards.length === toolList.length
+      && toolCards.every((c) => c.querySelector('img') && c.querySelector('h3').textContent && c.querySelector('p').textContent));
+    $('[data-screen="tools"] [data-goto="opening"]').click();
     $('[data-goto="settings"]').click();
     check('Settings opens', visible('settings'));
     $('[data-screen="settings"] [data-goto="opening"]').click();

@@ -14,7 +14,20 @@
     "stepsIntro": "The extraction procedure, in order:",
     "after": [
       "The assistant gives the patient aftercare instructions, such as keeping the gauze in place with gentle pressure, not using a straw and not spitting, so the blood clot in the socket stays put. Some patients need a follow-up visit, and some go on to replace the tooth later."
-    ]
+    ],
+    "sources": {
+      "note": "Further reading from trusted sources. They describe the procedure in general. The steps in this game follow the Developer's experience at a general dentistry office, and offices and dentists differ.",
+      "links": [
+        {
+          "title": "ADA MouthHealthy: Extractions",
+          "url": "https://www.mouthhealthy.org/all-topics-a-z/extractions"
+        },
+        {
+          "title": "ADA MouthHealthy: Dry Socket",
+          "url": "https://www.mouthhealthy.org/all-topics-a-z/dry-socket"
+        }
+      ]
+    }
   },
   "prompt": "Pass the correct next instrument to the dentist.",
   "startScene": "extraction-start",

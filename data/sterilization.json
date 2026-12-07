@@ -26,7 +26,23 @@
         "Store sterile packages in closed cabinets. Check a package before use, and reprocess it if it is compromised."
       ]
     },
-    "sources": "Based on the CDC's dental infection control guidance, Sterilization and Disinfection (cdc.gov/dental-infection-control). Draft: not yet reviewed by the Developer or a professional."
+    "sources": {
+      "note": "Further reading from trusted sources. Rules for sterilizing instruments come from infection control guidance, and offices follow their own written protocols.",
+      "links": [
+        {
+          "title": "CDC: Best Practices for Dental Handpieces",
+          "url": "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-handpieces.html"
+        },
+        {
+          "title": "CDC: Guidelines for Infection Control in Dental Health-Care Settings, 2003",
+          "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr5217a1.htm"
+        },
+        {
+          "title": "ADA: Infection Control and Sterilization",
+          "url": "https://www.ada.org/resources/ada-library/oral-health-topics/infection-control-and-sterilization"
+        }
+      ]
+    }
   },
   "backdrop": "assets/backgrounds/sterile-room.png",
   "prompt": "Sort each tool into the correct place. They've already been wiped down.",
@@ -35,19 +51,78 @@
     "heat": "Could soaking and vibration damage any part?"
   },
   "bins": [
-    { "id": "ultrasonic", "label": "Ultrasonic cleaner", "image": "assets/bins/ultrasonic-cleaner.png" },
-    { "id": "heat", "label": "Heat sterilization", "image": "assets/bins/heat-sterilization.png" }
+    {
+      "id": "ultrasonic",
+      "label": "Ultrasonic cleaner",
+      "image": "assets/bins/ultrasonic-cleaner.png"
+    },
+    {
+      "id": "heat",
+      "label": "Heat sterilization",
+      "image": "assets/bins/heat-sterilization.png"
+    }
   ],
   "items": [
-    { "id": "high-speed-handpiece", "label": "High-speed handpiece", "bin": "heat", "image": "assets/sort/high-speed-handpiece.png" },
-    { "id": "low-speed-handpiece", "label": "Low-speed handpiece", "bin": "heat", "image": "assets/sort/low-speed-handpiece.png" },
-    { "id": "prophy-angle", "label": "Prophy angle", "bin": "heat", "image": "assets/sort/prophy-angle.png" },
-    { "id": "ultrasonic-scaler", "label": "Ultrasonic scaler", "bin": "heat", "image": "assets/sort/ultrasonic-scaler.png" },
-    { "id": "bur-block", "label": "Bur block", "bin": "ultrasonic", "image": "assets/sort/bur-block.png", "scale": 0.6 },
-    { "id": "elevator", "label": "Elevator", "bin": "ultrasonic", "image": "assets/sort/elevator.png" },
-    { "id": "dental-mirror", "label": "Dental mirror", "bin": "ultrasonic", "image": "assets/sort/dental-mirror.png" },
-    { "id": "extraction-forceps", "label": "Extraction forceps", "bin": "ultrasonic", "image": "assets/sort/extraction-forceps.png" },
-    { "id": "cotton-pliers", "label": "Cotton pliers", "bin": "ultrasonic", "image": "assets/sort/cotton-pliers.png" },
-    { "id": "explorer", "label": "Explorer", "bin": "ultrasonic", "image": "assets/sort/explorer.png" }
+    {
+      "id": "high-speed-handpiece",
+      "label": "High-speed handpiece",
+      "bin": "heat",
+      "image": "assets/sort/high-speed-handpiece.png"
+    },
+    {
+      "id": "low-speed-handpiece",
+      "label": "Low-speed handpiece",
+      "bin": "heat",
+      "image": "assets/sort/low-speed-handpiece.png"
+    },
+    {
+      "id": "prophy-angle",
+      "label": "Prophy angle",
+      "bin": "heat",
+      "image": "assets/sort/prophy-angle.png"
+    },
+    {
+      "id": "ultrasonic-scaler",
+      "label": "Ultrasonic scaler",
+      "bin": "heat",
+      "image": "assets/sort/ultrasonic-scaler.png"
+    },
+    {
+      "id": "bur-block",
+      "label": "Bur block",
+      "bin": "ultrasonic",
+      "image": "assets/sort/bur-block.png",
+      "scale": 0.6
+    },
+    {
+      "id": "elevator",
+      "label": "Elevator",
+      "bin": "ultrasonic",
+      "image": "assets/sort/elevator.png"
+    },
+    {
+      "id": "dental-mirror",
+      "label": "Dental mirror",
+      "bin": "ultrasonic",
+      "image": "assets/sort/dental-mirror.png"
+    },
+    {
+      "id": "extraction-forceps",
+      "label": "Extraction forceps",
+      "bin": "ultrasonic",
+      "image": "assets/sort/extraction-forceps.png"
+    },
+    {
+      "id": "cotton-pliers",
+      "label": "Cotton pliers",
+      "bin": "ultrasonic",
+      "image": "assets/sort/cotton-pliers.png"
+    },
+    {
+      "id": "explorer",
+      "label": "Explorer",
+      "bin": "ultrasonic",
+      "image": "assets/sort/explorer.png"
+    }
   ]
 }

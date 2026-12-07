@@ -30,6 +30,7 @@
       <img class="logo" src="assets/logo.png" alt="Going Chairside">
       <button data-goto="selection">Begin</button>
       <button data-goto="procedures">Procedures</button>
+      <button data-goto="tools">Tools</button>
       <button data-goto="settings">Settings</button>
       <p class="disclaimer" data-text="disclaimer"></p>
     </section>
@@ -51,6 +52,15 @@
         <h2>Procedures</h2>
       </header>
       <div data-slot="guide"></div>
+    </section>
+
+    <!-- Tools: every tool the game uses, with a picture, its name and what it is used for (data/tools.json) -->
+    <section data-screen="tools" hidden>
+      <header>
+        <button data-goto="opening" aria-label="Back">&larr;</button>
+        <h2>Tools</h2>
+      </header>
+      <div data-slot="tools"></div>
     </section>
 
     <!-- Provisional: Settings has no content decided yet -->

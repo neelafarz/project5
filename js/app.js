@@ -148,6 +148,22 @@ function sortGuide(data) {
   return parts;
 }
 
+// Further reading: a short note, then links to trusted sources (opened in a new tab).
+function sourcesList(sources) {
+  if (!sources) return [];
+  const list = el('ul');
+  for (const { title, url } of sources.links) {
+    const link = el('a', title);
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const item = el('li');
+    item.append(link);
+    list.append(item);
+  }
+  return [el('h4', 'Sources'), el('p', sources.note), list];
+}
+
 async function buildGuide() {
   const holder = $('[data-slot="guide"]');
   holder.replaceChildren();
@@ -155,9 +171,26 @@ async function buildGuide() {
   // A mode with a data file shows its guide even before it is playable, so the steps can be read while the art is made.
   for (const mode of app.modes.filter((m) => m.data)) {
     const data = await loadJson(mode.data);
-    holder.append(el('h3', mode.title), ...builders[mode.engine](data),
-      ...(data.guide?.sources ? [el('p', data.guide.sources)] : []));
+    holder.append(el('h3', mode.title), ...builders[mode.engine](data), ...sourcesList(data.guide?.sources));
   }
+}
+
+// The Tools screen: one card per tool with its picture, name and what it is used for (data/tools.json).
+async function buildTools() {
+  const holder = $('[data-slot="tools"]');
+  const { tools } = await loadJson('data/tools.json');
+  holder.replaceChildren(...tools.map((tool) => {
+    const card = el('article');
+    card.className = 'tool-card';
+    const img = document.createElement('img');
+    img.src = tool.image;
+    img.alt = '';
+    img.onerror = () => img.remove(); // no picture yet: the name and use still show
+    const text = el('div');
+    text.append(el('h3', tool.label), el('p', tool.use));
+    card.append(img, text);
+    return card;
+  }));
 }
 
 async function openIntro(mode) {
@@ -234,6 +267,7 @@ async function init() {
   buildVolumeSliders();
   setMusic(app.music);
   buildGuide().catch(() => {}); // the guide is optional; the game does not depend on it
+  buildTools().catch(() => {}); // so is the tool list
   show('opening');
   preloadImages(app.cast);
   for (const mode of app.modes.filter(isPlayable)) loadJson(mode.data).then(preloadImages).catch(() => {});
