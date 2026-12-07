@@ -62,7 +62,7 @@ The next few results to build, each with what it should produce and how you will
 3. **Decide crown prep:** tell the Studio director it moves to Phase 4, or adjust the map.
 
 ### Phase 4 (Nov 16 to 30), in order
-1. **Remaining procedures** (extraction only; crown prep is playable and waits on art). Crown seat and root canal are cut from this build and saved for later development; they stay on the menu as "coming soon" tiles, so no code change. Each needs the Developer's tools and steps. Then a data file (copy the filling file's structure), tool pictures, and a guide section. No engine change is expected. Test: each is playable start to finish, scoring matches the written test list, and the guide lists its steps.
+1. **Remaining procedures** (none left to build: crown prep and extraction are playable drafts that wait on art). Crown seat and root canal are cut from this build and saved for later development; they stay on the menu as "coming soon" tiles, so no code change. Each needs the Developer's tools and steps. Then a data file (copy the filling file's structure), tool pictures, and a guide section. No engine change is expected. Test: each is playable start to finish, scoring matches the written test list, and the guide lists its steps.
 2. **Layered tooth close-up with zoom in and out** (from the dentist playtest), replacing the placeholder scene labels. Filling first, then add layers for each new procedure.
 3. **Content review:** have a reviewer or published source check the filling steps, the sterilization routes and the sterile-technique text. Remove the DRAFT labels as each is reviewed.
 4. **Sterilization loose ends:** confirm the low-speed handpiece and prophy angle pictures are not swapped. Check the ultrasonic scaler placement.

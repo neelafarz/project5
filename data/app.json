@@ -21,8 +21,8 @@
       "id": "extraction",
       "title": "Extraction",
       "engine": "procedure",
-      "data": null,
-      "built": false
+      "data": "data/extraction.json",
+      "built": true
     },
     {
       "id": "sterilization-sort",

@@ -57,8 +57,10 @@
     $('[data-goto="procedures"]').click();
     check('Procedures guide lists the filling steps', visible('procedures') && $$('[data-slot="guide"] ol')[0].children.length === filling.steps.length);
     const crownPrep = await (await fetch('../data/crown-prep.json')).json();
-    check('Procedures guide also lists the crown prep steps',
-      $$('[data-slot="guide"] ol')[1].children.length === crownPrep.steps.length);
+    const extraction = await (await fetch('../data/extraction.json')).json();
+    check('Procedures guide also lists the crown prep and extraction steps',
+      $$('[data-slot="guide"] ol')[1].children.length === crownPrep.steps.length
+      && $$('[data-slot="guide"] ol')[2].children.length === extraction.steps.length);
     check('Procedures guide explains both sterilization bins and the technique',
       $$('[data-slot="guide"] h4').length === 3 && $$('[data-slot="guide"] ul li').length >= 10 + 3);
     $('[data-screen="procedures"] [data-goto="opening"]').click();
@@ -70,8 +72,8 @@
     const tiles = $$('[data-slot="modes"] .tile');
     check('selection has six tiles in the frame order',
       tiles.map((t) => t.textContent.replace(' (coming soon)', '')).join() === 'Filling,Crown Prep,Extraction,Sterilization,Crown Seat,Root Canal');
-    check('only Filling, Crown Prep and Sterilization are playable',
-      tiles.filter((t) => !t.disabled).map((t) => t.textContent).join() === 'Filling,Crown Prep,Sterilization');
+    check('only Filling, Crown Prep, Extraction and Sterilization are playable',
+      tiles.filter((t) => !t.disabled).map((t) => t.textContent).join() === 'Filling,Crown Prep,Extraction,Sterilization');
     check('disclaimer shows on the selection screen',
       $('[data-screen="selection"] .disclaimer-box').textContent === app.disclaimer);
     check('overall accuracy starts empty', $('[data-slot="overall"]').textContent === '--');

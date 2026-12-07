@@ -1,0 +1,144 @@
+{
+  "id": "extraction",
+  "title": "Extraction",
+  "engine": "procedure",
+  "status": "DRAFT, written by the Agent for the Developer to correct. Tools, order and wording are not yet checked by the Developer, a reviewer or a published source.",
+  "instructions": "This is a simple extraction of a tooth that can be removed whole.",
+  "guide": {
+    "about": [
+      "An extraction removes a tooth. A simple extraction is for a tooth that can be loosened and lifted out whole. Teeth that are broken, impacted or have curved roots may need a surgical extraction, which is not covered here."
+    ],
+    "before": [
+      "The dentist reviews the X-rays and the plan with the patient. Then the extraction procedure begins."
+    ],
+    "stepsIntro": "The extraction procedure, in order:",
+    "after": [
+      "The assistant gives the patient aftercare instructions, such as keeping the gauze in place with gentle pressure, not using a straw and not spitting, so the blood clot in the socket stays put. Some patients need a follow-up visit, and some go on to replace the tooth later."
+    ]
+  },
+  "prompt": "Pass the correct next instrument to the dentist.",
+  "startScene": "extraction-start",
+  "tray": [
+    {
+      "id": "explorer",
+      "label": "Explorer",
+      "image": "assets/sort/explorer.png"
+    },
+    {
+      "id": "elevator",
+      "label": "Elevator",
+      "image": "assets/sort/elevator.png"
+    },
+    {
+      "id": "extraction-forceps",
+      "label": "Extraction forceps",
+      "image": "assets/sort/extraction-forceps.png"
+    },
+    {
+      "id": "curette",
+      "label": "Surgical curette",
+      "image": "assets/tools/curette.png"
+    },
+    {
+      "id": "gauze",
+      "label": "Gauze",
+      "image": "assets/tools/gauze.png"
+    },
+    {
+      "id": "dental-mirror",
+      "label": "Mouth mirror",
+      "image": "assets/sort/dental-mirror.png"
+    },
+    {
+      "id": "cotton-pliers",
+      "label": "Cotton pliers",
+      "image": "assets/sort/cotton-pliers.png"
+    },
+    {
+      "id": "high-speed-handpiece",
+      "label": "High-speed handpiece",
+      "image": "assets/sort/high-speed-handpiece.png"
+    }
+  ],
+  "steps": [
+    {
+      "id": "numb",
+      "pick": null,
+      "result": {
+        "scene": "extraction-numb",
+        "message": "The dentist numbs the patient.",
+        "durationMs": 2000
+      }
+    },
+    {
+      "id": "check-numb",
+      "pick": "explorer",
+      "hint": "",
+      "result": {
+        "scene": "extraction-checked",
+        "message": "The dentist checks that the area is numb."
+      }
+    },
+    {
+      "id": "loosen",
+      "pick": "elevator",
+      "hint": "",
+      "popup": "If a tooth is stubborn, broken or has several roots, the dentist may section it with a handpiece or remove it surgically. This varies by dentist and case.",
+      "result": {
+        "scene": "extraction-02-loosened",
+        "message": "The dentist loosens the tooth from the bone and gum.",
+        "lead": [
+          {
+            "scene": "extraction-01-elevator",
+            "ms": 700
+          }
+        ],
+        "view": "close",
+        "durationMs": 1400
+      }
+    },
+    {
+      "id": "remove",
+      "pick": "extraction-forceps",
+      "hint": "",
+      "result": {
+        "scene": "extraction-04-socket",
+        "message": "The dentist lifts the tooth out with the forceps.",
+        "lead": [
+          {
+            "scene": "extraction-03-forceps",
+            "ms": 700
+          }
+        ],
+        "durationMs": 1400
+      }
+    },
+    {
+      "id": "clean",
+      "pick": "curette",
+      "hint": "",
+      "popup": "Depending on the case, the dentist may place a bone graft or sutures (stitches) after cleaning the socket.",
+      "result": {
+        "scene": "extraction-06-cleaned",
+        "message": "The dentist cleans the socket.",
+        "lead": [
+          {
+            "scene": "extraction-05-curette",
+            "ms": 700
+          }
+        ],
+        "durationMs": 1400
+      }
+    },
+    {
+      "id": "gauze",
+      "pick": "gauze",
+      "hint": "",
+      "view": "wide",
+      "result": {
+        "scene": "extraction-gauze",
+        "message": "The patient bites down on gauze to stop the bleeding."
+      }
+    }
+  ]
+}
