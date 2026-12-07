@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Going Chairside: Project Debrief</title>
+<!-- Source for debrief.pdf. Layout follows the UT Austin brochure template (8.5x11, orange palette, light caps headlines).
+     Print with: Chrome > Print to PDF, no margins, background graphics on (see README note in the commit message).
+     Screenshots live in images/ and can be swapped without touching this file. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  :root {
+    --orange: #E06C1E;       /* template burnt orange */
+    --orange-light: #F7941D; /* template light orange (first headline line) */
+    --yellow: #FFD600;       /* template accent */
+    --gray: #E6E7E8;         /* template image blocks */
+    --sage: #D5CDA3;         /* start of the cover gradient */
+    --ink: #1c1c1c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; background: #888; font-family: 'Source Sans 3', 'Myriad Pro', 'Helvetica Neue', Arial, sans-serif; color: var(--ink); font-size: 8.8pt; line-height: 1.38; }
+  .page { position: relative; width: 8.5in; height: 11in; overflow: hidden; background: #fff; margin: 0 auto 12px; page-break-after: always; break-after: page; }
+  @media print { body { background: none; } .page { margin: 0; } }
+
+  /* ---- shared type ---- */
+  h1, h2, h3, p { margin: 0; }
+  .headline { font-weight: 300; text-transform: uppercase; line-height: 1.02; font-size: 30pt; letter-spacing: -0.2pt; }
+  .headline .a { color: var(--orange-light); display: block; }
+  .headline .b { color: var(--orange); display: block; }
+  .lead { color: var(--orange); font-size: 12pt; line-height: 1.32; }
+  h3 { color: var(--orange); font-weight: 400; text-transform: uppercase; font-size: 9.6pt; letter-spacing: 0.2pt; margin: 11pt 0 3pt; }
+  p + p { margin-top: 5pt; }
+  .small { font-size: 7.6pt; }
+  .logo-ut { position: absolute; left: 0.6in; top: 0.5in; width: 2.35in; }
+  .running { position: absolute; left: 0.6in; bottom: 0.38in; font-size: 7.6pt; color: var(--orange); }
+  .running b { font-weight: 600; margin-right: 12pt; }
+  .pageno-r { position: absolute; right: 0.6in; bottom: 0.38in; font-size: 7.6pt; color: var(--orange); }
+
+  /* halftone dots that fade out, as on the template's orange bands */
+  .dots { position: absolute; left: 0; right: 0; height: 1.4in;
+    background-image: radial-gradient(rgba(255,255,255,.55) 1.1px, transparent 1.5px); background-size: 9px 9px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+
+  /* phone screenshots */
+  .phone { display: block; width: 100%; border-radius: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  figure { margin: 0; }
+  figcaption { font-size: 7.4pt; color: var(--orange); margin-top: 6pt; line-height: 1.25; }
+
+  /* ================= PAGE 1: cover ================= */
+  #p1 .top-right { position: absolute; right: 0.6in; top: 0.55in; text-align: right; color: var(--orange); font-size: 8.6pt; line-height: 1.25; }
+  #p1 .block { position: absolute; left: 0.6in; top: 1.75in; width: 7.3in; height: 8.35in;
+    background: linear-gradient(90deg, var(--sage) 0%, #E4B97E 22%, #E99B55 42%, var(--orange) 68%, #E36A1F 100%); }
+  #p1 .phone-a { position: absolute; width: 2.0in; right: 0.85in; top: 0.4in; transform: rotate(3.5deg); }
+  #p1 .phone-b { position: absolute; width: 1.9in; left: 1.55in; top: 0.7in; transform: rotate(-4.5deg); }
+  #p1 .title { position: absolute; left: 0.5in; bottom: 0.55in; right: 0.5in; color: #fff; }
+  #p1 .title h1 { font-weight: 300; font-size: 46pt; line-height: 0.98; text-transform: uppercase; letter-spacing: -0.5pt; }
+  #p1 .title .sub { font-size: 15pt; line-height: 1.25; margin-top: 14pt; }
+  #p1 .title .by { font-size: 10.5pt; margin-top: 12pt; opacity: .95; }
+
+  /* ================= PAGE 2: the game ================= */
+  #p2 .band { position: absolute; left: 0; top: 0; right: 0; height: 2.25in; background: var(--orange); }
+  #p2 .band .dots { top: 0; }
+  #p2 .band h1 { position: absolute; left: 0.6in; bottom: 0.32in; color: #fff; font-weight: 300; text-transform: uppercase; font-size: 40pt; line-height: 1; }
+  #p2 .band .tag { position: absolute; right: 0.6in; top: 0.5in; color: #fff; font-size: 8.6pt; text-align: right; opacity: .95; }
+  #p2 .side { position: absolute; left: 0.6in; top: 2.75in; width: 1.85in; }
+  #p2 .side h3 { margin-top: 0; }
+  #p2 .side p { color: var(--orange-light); font-size: 8.4pt; line-height: 1.34; }
+  #p2 .main { position: absolute; left: 2.85in; top: 2.6in; right: 0.6in; }
+  #p2 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.22in; margin-top: 8pt; }
+  #p2 .cols h3:first-child { margin-top: 0; }
+  #p2 .gray { position: absolute; left: 2.85in; right: 0; bottom: 0; height: 4.1in; background: var(--gray); padding: 0.22in 0.3in 0 0.25in; display: flex; gap: 0.22in; }
+  #p2 .gray figure { width: 1.58in; }
+  #p2 .gray figcaption { max-width: 1.58in; }
+  #p2 .mascot { position: absolute; left: 0.6in; bottom: 0.95in; width: 1.15in; }
+  #p2 .gray .note { align-self: flex-end; width: 1.9in; color: var(--orange); font-size: 8pt; padding-bottom: 0.55in; }
+
+  /* ================= PAGE 3: how it works ================= */
+  #p3 .logo-ut { width: 2.35in; }
+  #p3 .title-r { position: absolute; right: 0.6in; top: 0.55in; text-align: right; color: var(--orange); font-weight: 300; text-transform: uppercase; font-size: 15pt; line-height: 1.05; }
+  #p3 .gray { position: absolute; left: 0; top: 1.75in; width: 2.95in; bottom: 0; background: var(--gray); padding: 0.28in 0 0 0.6in; }
+  #p3 .gray figure { width: 1.62in; }
+  #p3 .gray figure + figure { margin-top: 0.2in; }
+  #p3 .running { left: 3.3in; }
+  #p3 .main { position: absolute; left: 3.3in; right: 0.6in; top: 1.75in; }
+  #p3 .main .headline { font-size: 25pt; }
+  #p3 .main .lead { margin-top: 9pt; font-size: 11pt; }
+  #p3 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.2in; margin-top: 12pt; }
+  #p3 .cols h3:first-child { margin-top: 0; }
+  #p3 .diagram { margin-top: 22pt; }
+  #p3 .lean { position: absolute; left: 3.3in; right: 0; bottom: 0.9in; background: var(--orange); color: #fff; padding: 0.2in 0.6in 0.2in 0.25in; }
+  #p3 .lean h3 { color: #fff; margin: 0 0 4pt; }
+  #p3 .lean ul { margin: 0; padding-left: 12pt; columns: 2; column-gap: 0.2in; }
+  #p3 .lean li { break-inside: avoid; margin-bottom: 2pt; }
+  #p3 .lean p { margin-top: 6pt; font-size: 8pt; }
+
+  /* ================= PAGE 4: directing the AI ================= */
+  #p4 .main { position: absolute; left: 0.6in; top: 0.7in; width: 4.55in; font-size: 9.4pt; }
+  #p4 .main .lead { margin-top: 10pt; }
+  #p4 ol { margin: 4pt 0 0; padding: 0; list-style: none; counter-reset: d; }
+  #p4 ol li { counter-increment: d; position: relative; padding-left: 17pt; margin-top: 5pt; }
+  #p4 ol li::before { content: counter(d); position: absolute; left: 0; top: 0; color: var(--orange); font-weight: 700; }
+  #p4 ul.plain { margin: 4pt 0 0; padding-left: 11pt; }
+  #p4 ul.plain li { margin-top: 4pt; }
+  #p4 b { font-weight: 600; }
+  #p4 .pull { position: relative; margin: 20pt 0 0 0; padding: 14pt 0 14pt 30pt; }
+  #p4 .pull .bars { position: absolute; left: 22pt; top: 0; bottom: 0; width: 120pt; background: var(--yellow); transform: skewX(-38deg); }
+  #p4 .pull .bars::after { content: ''; position: absolute; left: 150pt; top: 0; bottom: 0; width: 30pt; background: var(--yellow); }
+  #p4 .pull p { position: relative; color: #B84F0A; text-transform: uppercase; font-size: 13pt; line-height: 1.22; width: 3.4in; margin: 0; }
+  #p4 .sidebar { position: absolute; right: 0; top: 0; bottom: 0; width: 2.75in; background: var(--orange); color: #fff; padding: 0.7in 0.5in 0.5in 0.32in; }
+  #p4 .sidebar .dots { top: 0; height: 1.1in; }
+  #p4 .sidebar h2 { position: relative; font-weight: 300; text-transform: uppercase; font-size: 19pt; line-height: 1.05; margin-bottom: 12pt; }
+  #p4 .sidebar .item { font-size: 8.5pt; line-height: 1.38; padding: 9pt 0; border-top: 1px solid rgba(255,255,255,.75); }
+  #p4 .sidebar .item b { font-weight: 600; display: block; margin-bottom: 1pt; }
+
+  /* ================= PAGE 5: results and next ================= */
+  #p5 .head { position: absolute; left: 0.6in; right: 0.6in; top: 0.7in; }
+  #p5 table { width: 100%; border-collapse: collapse; margin-top: 11pt; font-size: 9pt; }
+  #p5 th { text-align: left; color: var(--orange); font-weight: 400; text-transform: uppercase; font-size: 8pt; padding: 0 0 3pt; border-bottom: 1.2px solid var(--orange); }
+  #p5 td { padding: 5.5pt 6pt 5.5pt 0; border-bottom: 1px solid #e3e3e3; vertical-align: top; }
+  #p5 td.s { white-space: nowrap; font-weight: 600; color: var(--orange); padding-right: 8pt; }
+  #p5 td.s.no { color: #8a8a8a; }
+  #p5 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.3in; margin-top: 2pt; }
+  #p5 .cols h3:first-child { margin-top: 8pt; }
+  #p5 ul.plain { margin: 2pt 0 0; padding-left: 10pt; }
+  #p5 ul.plain li { margin-top: 3pt; }
+  #p5 .future { position: absolute; left: 0; right: 0; top: 5.95in; height: 2.3in; overflow: hidden; }
+  #p5 .future .stripe { position: absolute; top: 0.62in; height: 1.55in; width: 1.5in; background: var(--yellow); transform: skewX(-38deg); }
+  #p5 .future .s1 { left: 0.35in; } #p5 .future .s2 { left: 2.05in; width: 0.5in; }
+  #p5 .future .box { position: absolute; left: 0.6in; right: 0.6in; top: 0.25in; }
+  #p5 .future h2 { color: var(--orange); font-weight: 300; text-transform: uppercase; font-size: 21pt; line-height: 1.02; }
+  #p5 .future .quote { margin-top: 15pt; width: 4.6in; color: #B84F0A; font-size: 13.5pt; line-height: 1.22; text-transform: uppercase; font-weight: 400; }
+  #p5 .future .more { position: absolute; right: 0; top: 0.7in; width: 2.05in; font-size: 8.8pt; color: var(--ink); }
+  #p5 .future .more h3 { margin-top: 0; }
+  #p5 .credits { position: absolute; left: 0; right: 0; bottom: 0; height: 2.75in; background: var(--orange); color: #fff; padding: 0.3in 0.6in 0 0.6in; }
+  #p5 .credits .dots { bottom: 0; top: auto; height: 0.8in; opacity: .6; -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent); }
+  #p5 .credits h2 { font-weight: 300; text-transform: uppercase; font-size: 15pt; border-bottom: 1px solid rgba(255,255,255,.8); padding-bottom: 5pt; }
+  #p5 .credits .grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.25in; margin-top: 9pt; font-size: 7.9pt; line-height: 1.34; position: relative; }
+  #p5 .credits ul { margin: 0; padding: 0; list-style: none; }
+  #p5 .credits li { margin-bottom: 2.6pt; }
+  #p5 .credits b { font-weight: 600; }
+  #p5 .credits .ut-white { position: absolute; right: 0.6in; bottom: 0.3in; width: 1.7in; }
+  #p5 .credits .fine { position: absolute; left: 0.6in; right: 2.4in; bottom: 0.3in; font-size: 7pt; opacity: .95; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1: COVER ================= -->
+<section class="page" id="p1">
+  <img class="logo-ut" src="images/ut-logo.png" alt="The University of Texas at Austin">
+  <div class="top-right">AET 330T AI Explorations<br>Fall 2026</div>
+  <div class="block">
+    <img class="phone phone-b" src="images/sort.png" alt="The sterilization sort screen">
+    <img class="phone phone-a" src="images/filling-wide.png" alt="A filling in progress">
+    <div class="title">
+      <h1>Going<br>Chairside</h1>
+      <p class="sub">A dental procedure study game.<br>Project debrief.</p>
+      <p class="by">Neela Farzin &nbsp;·&nbsp; December 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAGE 2: THE GAME ================= -->
+<section class="page" id="p2">
+  <div class="band">
+    <div class="dots"></div>
+    <div class="tag">Going Chairside<br>Project debrief</div>
+    <h1>The game</h1>
+  </div>
+
+  <div class="side">
+    <h3>At a glance</h3>
+    <p>Four playable modes: Filling (12 timed handoffs), Crown Prep (9), Extraction (5) and a Sterilization sort (10 tools).</p>
+    <p>A Procedures guide lists every step in order, with sources, and a Tools screen explains 28 instruments.</p>
+    <p>Plays in a phone or laptop browser. No install and no account.</p>
+    <p>Crown Seat and Root Canal are on the menu as coming soon.</p>
+    <p style="margin-top:11pt;color:var(--ink);font-size:7.6pt">A study aid, not clinical training. Steps vary by dentist, office and state.</p>
+  </div>
+
+  <div class="main">
+    <p class="lead">Going Chairside puts you in the dental assistant’s seat. The dentist holds out a gloved hand, and you have ten seconds to pass the right instrument. Do it twelve times in a row and you have rehearsed a filling.</p>
+    <div class="cols">
+      <div>
+      <h3>Why I built it</h3>
+      <p>I worked about a year as a registered dental assistant in a general practice and shadowed general dentists. The hardest part of starting out was not any single instrument. It was learning the flow of a procedure: what comes next, and when.</p>
+      <p>Study apps and flashcards exist, but a few searches turned up no free, game-style tool built around procedure flow for beginners. I built the one I wished I had.</p>
+      <h3>Who it is for</h3>
+      <p>Pre-dental students, dental students and dental assistants who need to learn and remember the general order of common procedures.</p>
+      </div>
+      <div>
+      <h3>How a round works</h3>
+      <p>Tap the right tool on the tray and it flies to the dentist’s hand. After the first correct pick the view zooms into the mouth, and a close-up of the tooth changes after each step so you can see where you are.</p>
+      <p>A wrong pick shakes the tool and points you toward the right step while the clock keeps running. At zero the game shows the correct tool and moves on. Each step scores the whole seconds left, with full marks for a handoff in the first two seconds, and a round is scored out of 100.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gray">
+    <figure><img class="phone" src="images/opening.png" alt=""><figcaption>The opening screen.</figcaption></figure>
+    <figure><img class="phone" src="images/filling-wide.png" alt=""><figcaption>Waiting for the next instrument, with the clock running.</figcaption></figure>
+    <figure><img class="phone" src="images/sort.png" alt=""><figcaption>Sterilization: sort each tool into the right bin.</figcaption></figure>
+  </div>
+  <img class="mascot" src="images/tooth-mascot.png" alt="">
+  <div class="running"><b>2</b> Going Chairside · Project debrief</div>
+</section>
+
+<!-- ================= PAGE 3: HOW IT WORKS ================= -->
+<section class="page" id="p3">
+  <img class="logo-ut" src="images/ut-logo.png" alt="The University of Texas at Austin">
+  <div class="title-r">Going Chairside<br>How it works</div>
+
+  <div class="gray">
+    <figure><img class="phone" src="images/filling-close.png" alt=""><figcaption>Filling, mid-procedure. The close-up changes after every step.</figcaption></figure>
+    <figure><img class="phone" src="images/extraction-close.png" alt=""><figcaption>Extraction uses the same engine and a different data file.</figcaption></figure>
+  </div>
+
+  <div class="main">
+    <h1 class="headline"><span class="a">Two engines.</span><span class="b">One set of data files.</span></h1>
+    <p class="lead">The game is plain HTML, CSS and JavaScript. No framework, no build step and no server, so every part can be explained in a sentence.</p>
+    <div class="cols">
+      <div>
+      <h3>The parts</h3>
+      <p>A small app shell switches screens and saves best scores in the browser. Two engines do the playing: a procedure engine for the handoff modes and a sort engine for sterilization. Each engine is split in two, a rules file with no drawing code and a view file that draws it. Scoring lives in one file that both use.</p>
+      </div>
+      <div>
+      <h3>Content is data</h3>
+      <p>Every mode is a JSON file: the tray, each step’s correct tool, hint, popup and result picture. Adding a procedure means adding one data file and its pictures, with no engine change. That is how Crown Prep and Extraction reused the Filling framework.</p>
+      </div>
+    </div>
+
+    <!-- Architecture diagram -->
+    <svg class="diagram" viewBox="0 0 400 200" width="100%" role="img" aria-label="App shell, two engines and the data files they read">
+      <style>
+        .bx { fill: #fff; stroke: #E06C1E; stroke-width: 1.4; }
+        .bo { fill: #E06C1E; }
+        .bg { fill: #E6E7E8; }
+        .t { font: 600 9.5px 'Source Sans 3', sans-serif; fill: #1c1c1c; }
+        .tw { font: 600 9.5px 'Source Sans 3', sans-serif; fill: #fff; }
+        .ts { font: 400 7.6px 'Source Sans 3', sans-serif; fill: #444; }
+        .tsw { font: 400 7.6px 'Source Sans 3', sans-serif; fill: #fff; }
+        .ln { stroke: #E06C1E; stroke-width: 1.3; fill: none; }
+      </style>
+      <rect class="bo" x="10" y="6" width="380" height="34" rx="4"/>
+      <text class="tw" x="22" y="21">App shell (index.html, app.js)</text>
+      <text class="tsw" x="22" y="32">screens · mode menu · saved scores · disclaimer · study guide</text>
+
+      <line class="ln" x1="105" y1="40" x2="105" y2="64"/><line class="ln" x1="295" y1="40" x2="295" y2="64"/>
+
+      <rect class="bx" x="10" y="64" width="190" height="62" rx="4"/>
+      <text class="t" x="20" y="79">Procedure engine</text>
+      <text class="ts" x="20" y="91">procedureRun.js: the rules, no drawing</text>
+      <text class="ts" x="20" y="102">procedureView.js: draws the scene</text>
+      <text class="ts" x="20" y="113">tray · countdown · tool flight · popups</text>
+
+      <rect class="bx" x="210" y="64" width="180" height="62" rx="4"/>
+      <text class="t" x="220" y="79">Sort engine</text>
+      <text class="ts" x="220" y="91">sortRun.js: the rules, no drawing</text>
+      <text class="ts" x="220" y="102">sortView.js: draws the bins</text>
+      <text class="ts" x="220" y="113">items · bins · hints · result</text>
+
+      <line class="ln" x1="105" y1="126" x2="105" y2="146"/><line class="ln" x1="295" y1="126" x2="295" y2="146"/>
+
+      <rect class="bg" x="10" y="146" width="190" height="26" rx="4"/>
+      <text class="t" x="20" y="157">Data files (JSON)</text>
+      <text class="ts" x="20" y="167">filling · crown prep · extraction</text>
+      <rect class="bg" x="210" y="146" width="180" height="26" rx="4"/>
+      <text class="t" x="220" y="157">Data file (JSON)</text>
+      <text class="ts" x="220" y="167">sterilization</text>
+
+      <rect class="bx" x="10" y="180" width="380" height="18" rx="4"/>
+      <text class="ts" x="20" y="192">Shared: score.js (the only scoring rules) · pickClock.js (countdown) · fly.js (tool animation)</text>
+    </svg>
+  </div>
+
+  <div class="lean">
+    <h3>Keeping it lean</h3>
+    <ul>
+      <li>Scoring rules live in one file.</li>
+      <li>Timing values are named constants.</li>
+      <li>Pictures preload so nothing pops in late.</li>
+      <li>It still works if the browser blocks storage.</li>
+      <li>Content and art never live in code.</li>
+      <li>One loop serves every mode: show, count down, tap, check, draw.</li>
+    </ul>
+    <p>Two browser test pages guard it: one for the scoring and engine rules, and one that clicks through the real app (59 checks, all passing on Dec 7).</p>
+  </div>
+  <div class="running"><b>3</b> Going Chairside · Project debrief</div>
+</section>
+
+<!-- ================= PAGE 4: DIRECTING THE AI ================= -->
+<section class="page" id="p4">
+  <div class="main">
+    <h1 class="headline"><span class="a">How I directed</span><span class="b">the AI</span></h1>
+    <p class="lead">Claude Code and I built this together. I set the goals and made the design calls. The AI wrote and changed code under my direction, and I played the results myself.</p>
+
+    <h3>Five decisions I made</h3>
+    <ol>
+      <li><b>A study game, not a flight planner.</b> My first idea was a flight route comparer. I set it aside because the route data was too large and too hard to get. The dental game came from a problem I had lived and needed no outside data set.</li>
+      <li><b>Tap, not drag.</b> Tapping is simpler and more reliable on a phone. The chosen tool then flies to the dentist’s hand, as if passed across.</li>
+      <li><b>A tray with no words.</b> Real trays have no captions, so the tools lie on a realistic tray. Names are only read aloud by screen readers.</li>
+      <li><b>Extraction instead of floss and polish.</b> Floss and polish uses very few tools, which gives the tray mechanic little to do.</li>
+      <li><b>Show the tooth.</b> A dentist who playtested said she lost track of where she was in the procedure. The game now zooms into a close-up that changes after each step.</li>
+    </ol>
+
+    <h3>Where I redirected the AI</h3>
+    <ul class="plain">
+      <li><b>The hand.</b> The dentist’s hand sat too low until I had it moved so the fingertip lands in the mouth. It is now anchored to the patient, so it lands correctly at any screen size.</li>
+      <li><b>The cast.</b> The dentist’s open hand is chosen to be the opposite skin tone to the patient’s, and I asked for sunglasses on the patients because their faces looked uncanny.</li>
+      <li><b>The tray.</b> I asked for the matrix and etchant positions to be swapped, because one tool was too large and the other too small.</li>
+      <li><b>Art.</b> The tool, hand and patient artwork is AI-generated and disclosed in the game’s credits.</li>
+    </ul>
+
+    <h3>What testing changed</h3>
+    <ul class="plain">
+      <li>Right-side tools were hard to tap on my phone, so the tray was enlarged and respaced.</li>
+      <li>The dentist lost her place, so the tooth close-up was added.</li>
+      <li>Players mistook a clicking pulse in the background music for a timer, so I replaced the track.</li>
+    </ul>
+
+    <div class="pull"><span class="bars"></span><p>The AI wrote and changed code. The decisions, and the testing, were mine.</p></div>
+  </div>
+
+  <div class="sidebar">
+    <div class="dots"></div>
+    <h2>What went wrong</h2>
+    <div class="item"><b>An unfinished file went live.</b> On Dec 7 I asked for my in-progress Crown Prep data file to be committed, and it was pushed without first playing the mode. Its tool pictures did not exist yet, so every tool on the live tray showed as a word. I caught it, and the last working file was restored from version history the same day. The lesson: play every mode before pushing, not just run the tests.</div>
+    <div class="item"><b>Quitting left the screen zoomed in.</b> Quitting a procedure mid close-up left the next one with no patient or hand showing. I found it by playing. A one-line fix now starts every run zoomed out, and a regression test covers it.</div>
+    <div class="item"><b>Content is still draft.</b> Every procedure’s steps and the sterilization routes are marked DRAFT. They come from my own experience and published sources, and no outside reviewer has checked them yet. Some Tools screen descriptions were written by the AI for me to correct and are not yet checked either.</div>
+    <div class="item"><b>Some pictures are placeholders.</b> A few step pictures in each procedure are not drawn yet, so a text label stands in for them.</div>
+  </div>
+  <div class="running"><b>4</b> Going Chairside · Project debrief</div>
+</section>
+
+<!-- ================= PAGE 5: RESULTS AND WHAT'S NEXT ================= -->
+<section class="page" id="p5">
+  <div class="head">
+    <h1 class="headline"><span class="a">What worked, what’s left,</span><span class="b">what’s next</span></h1>
+    <table>
+      <tr><th style="width:34%">Goal from the pitch</th><th style="width:15%">Status</th><th>What the finished project shows</th></tr>
+      <tr><td>Two reusable engines, content as data</td><td class="s">Met</td><td>Procedure and sort engines; every mode is a data file.</td></tr>
+      <tr><td>Countdown scoring out of 100</td><td class="s">Met</td><td>One scoring file, covered by the rule tests.</td></tr>
+      <tr><td>Learning support</td><td class="s">Met</td><td>Hints, wrong-pick feedback, a Procedures guide and a Tools screen.</td></tr>
+      <tr><td>First-person scene with close-ups</td><td class="s">Partly</td><td>Close-ups work in three procedures. Some step pictures are still placeholders.</td></tr>
+      <tr><td>Touch-friendly on phones</td><td class="s">Partly</td><td>Tray enlarged after my phone test. A fresh real-phone check is not yet recorded.</td></tr>
+      <tr><td>Crown Seat and Root Canal</td><td class="s no">Not built</td><td>Cut from this version and saved for later.</td></tr>
+    </table>
+    <div class="cols">
+      <div>
+      <h3>How it was tested</h3>
+      <ul class="plain">
+        <li>Rule tests for scoring and engine behavior, all passing.</li>
+        <li>A click-through test of the real app: 59 checks, all passing on Dec 7, plus a test for quitting mid-procedure.</li>
+        <li>Screenshot checks at phone sizes in headless Chrome. That is not a real phone.</li>
+        <li>My own phone test and one playtest with a dentist.</li>
+      </ul>
+      </div>
+      <div>
+      <h3>Not done yet</h3>
+      <ul class="plain">
+        <li>Peer testing beyond one playtest.</li>
+        <li>A reviewer’s check of the steps.</li>
+        <li>Any test of whether it improves learning. I make no such claim, and studies of dental games show mixed results.</li>
+      </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="future">
+    <div class="stripe s1"></div><div class="stripe s2"></div>
+    <div class="box">
+      <h2>Future developments</h2>
+      <p class="quote">A dental education game for kids, so they can understand the importance of brushing and flossing.</p>
+      <div class="more"><h3>Also next</h3><p>Crown Seat and Root Canal, the remaining step pictures, a reviewer’s check of the content, and more user testing.</p></div>
+    </div>
+  </div>
+
+  <div class="credits">
+    <div class="dots"></div>
+    <h2>Credits and links</h2>
+    <div class="grid">
+      <ul>
+        <li><b>Try it:</b> neelafarz.github.io/project5</li>
+        <li><b>Code:</b> github.com/neelafarz/project5</li>
+        <li style="margin-top:6pt">Game created by Neela Farzin and Claude Code.</li>
+        <li>Logo and tooth mascot: designed in Canva by the developer.</li>
+        <li>Patients and tray: made in Canva.</li>
+      </ul>
+      <ul>
+        <li>Tool and dentist hand artwork: AI-generated.</li>
+        <li>Font: Nunito (Google Fonts, SIL Open Font License).</li>
+        <li>Music: “Dental Clinic” by the_mountain (Pixabay).</li>
+        <li>Sound effects: generated in the browser.</li>
+      </ul>
+      <ul>
+        <li><b>Guide sources:</b></li>
+        <li>ADA MouthHealthy (fillings, extractions, dry socket)</li>
+        <li>JADA patient pages (fillings, crowns)</li>
+        <li>Cleveland Clinic: Dental Crowns</li>
+        <li>CDC and ADA infection control guidance</li>
+      </ul>
+    </div>
+    <p class="fine">Layout adapted from the UT Austin brochure template; set in Source Sans 3 (SIL Open Font License). Going Chairside is a simplified study aid. Steps vary by dentist, office and patient needs, and it is not a substitute for clinical training or office protocols.</p>
+    <img class="ut-white" src="images/ut-logo-white.png" alt="The University of Texas at Austin">
+  </div>
+</section>
+
+</body>
+</html>
