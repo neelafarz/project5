@@ -20,6 +20,7 @@
 
     const data = await (await fetch('../data/composite-filling.json')).json();
     const sort = await (await fetch('../data/sterilization.json')).json();
+    const crown = await (await fetch('../data/crown-prep.json')).json();
     const timedSteps = data.steps.filter((s) => s.pick).length;
 
     // Plays a whole run. `pickAt(step)` gives the ms after the step began to tap, or null to time out.
@@ -58,7 +59,7 @@
     // ---- Procedure engine (procedureRun.js) with composite-filling.json ----
     test('data has 12 timed steps', () => eq(timedSteps, 12));
     test('lead pictures fit inside their step result', () => {
-      for (const { result } of data.steps) {
+      for (const { result } of [...data.steps, ...crown.steps]) {
         const lead = (result.lead ?? []).reduce((sum, f) => sum + f.ms, 0);
         if (lead >= (result.durationMs ?? 700)) throw new Error(`${result.scene}: lead ${lead} ms leaves no time for the final picture`);
       }

@@ -24,7 +24,7 @@ Status as of 2026-11-16 (end of Phase 3). DRAFT: the Developer has not yet revie
 |---|---|---|---|
 | 1. Ideate and pitch | to Nov 2 | Pitch approved | Pitch written (`pitch.md`). Developer to confirm the review outcome. |
 | 2. Prove the core | Nov 2 to 9 | Composite filling MVP, deployed | Built: start screen, menu, timed filling procedure with cues, scoring, popups and the disclaimer. Live on GitHub Pages (Developer to confirm). Started behind schedule: no game code existed on Nov 9. |
-| 3. Revise, expand | Nov 9 to 16 | Sterilization minigame, crown prep, real art for the filling scene | Sterilization minigame done. Filling art and UI restyled. Crown prep not built. Filling scene pictures still placeholders. |
+| 3. Revise, expand | Nov 9 to 16 | Sterilization minigame, crown prep, real art for the filling scene | Sterilization minigame done. Filling art and UI restyled. Crown prep is now playable (11 steps, from the Developer's office workflow, with the same close-up zoom as the filling); its close-up pictures and some tool art are still to be made. Filling scene pictures still placeholders. |
 | 4. Revise, expand | Nov 16 to 30 | Remaining modes, branding and polish, content review, user testing, ending with a version ready for peer review | Not started. |
 | 5. Finish and showcase | Nov 30 to Dec 7 | Peer-review fixes, final verification, breakdown, debrief | Not started. |
 
@@ -62,7 +62,7 @@ The next few results to build, each with what it should produce and how you will
 3. **Decide crown prep:** tell the Studio director it moves to Phase 4, or adjust the map.
 
 ### Phase 4 (Nov 16 to 30), in order
-1. **Remaining procedures** (crown prep and extraction only). Crown seat and root canal are cut from this build and saved for later development; they stay on the menu as "coming soon" tiles, so no code change. Each needs the Developer's tools and steps. Then a data file (copy the filling file's structure), tool pictures, and a guide section. No engine change is expected. Test: each is playable start to finish, scoring matches the written test list, and the guide lists its steps.
+1. **Remaining procedures** (extraction only; crown prep is playable and waits on art). Crown seat and root canal are cut from this build and saved for later development; they stay on the menu as "coming soon" tiles, so no code change. Each needs the Developer's tools and steps. Then a data file (copy the filling file's structure), tool pictures, and a guide section. No engine change is expected. Test: each is playable start to finish, scoring matches the written test list, and the guide lists its steps.
 2. **Layered tooth close-up with zoom in and out** (from the dentist playtest), replacing the placeholder scene labels. Filling first, then add layers for each new procedure.
 3. **Content review:** have a reviewer or published source check the filling steps, the sterilization routes and the sterile-technique text. Remove the DRAFT labels as each is reviewed.
 4. **Sterilization loose ends:** confirm the low-speed handpiece and prophy angle pictures are not swapped. Check the ultrasonic scaler placement.

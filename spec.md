@@ -24,7 +24,7 @@ Going Chairside is a mobile-first browser game, a study aid for learning the gen
 |---|------|--------|-------|
 | 1 | Extraction | Procedure | 4 (still in scope; cut first if time runs short) |
 | 2 | Composite filling | Procedure | 2 (MVP) |
-| 3 | Crown prep | Procedure | 3 |
+| 3 | Crown prep | Procedure | 3 (playable; its close-up pictures and some tool art are still to be made) |
 | 4 | Crown seat | Procedure | later development (stays on the menu as "coming soon") |
 | 5 | Root canal | Procedure | later development (stays on the menu as "coming soon") |
 | 6 | Sterilization sort | Sort | 3 |

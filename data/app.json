@@ -15,7 +15,7 @@
       "title": "Crown Prep",
       "engine": "procedure",
       "data": "data/crown-prep.json",
-      "built": false
+      "built": true
     },
     {
       "id": "extraction",
