@@ -1,3 +1,151 @@
+commit b3dc4906988ccb7fa065be40cf13c0bdefae3a92
+Author: neelafarz
+Date:   2026-12-07 02:22:37 -0600
+
+Add a tab for each mode on the Procedures screen, and say so when the tool list cannot load
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 7e5471bbf29b3b1f7ec3f5cf83b601648ea5e128
+Author: neelafarz
+Date:   2026-12-07 02:17:41 -0600
+
+Add the Tools screen and source links, and an etch and bond step in crown prep
+
+The homepage has a Tools button listing every tool with its picture, name and use (data/tools.json).
+Each procedure guide ends with links to ADA, JADA or CDC pages. Crown prep gets a text step where the dentist
+etches and bonds before the build-up. Tests check that every tool the game uses is on the Tools list.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 820a40b21b98abe07f7e3353d975e0eb3c2cb66e
+Author: neelafarz
+Date:   2026-12-07 02:07:55 -0600
+
+Add the extraction close-up pictures and zoom out after the curette
+
+The elevator, forceps and curette steps show their pictures in order, and the gauze step is the last, back in the wide shot.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 60599da5eea224cfab8fafca62d38382b1e36ea4
+Author: neelafarz
+Date:   2026-12-07 01:59:16 -0600
+
+Let the bitten pre-op impression replace the empty tray and add a make-temporary-crown step
+
+A tool can now list appearsAfter and replaces, so it joins the tray when a step is done and takes another tool's place.
+In crown prep the bitten impression appears after the pre-op pick and is picked to make the temporary crown.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 5077a55d3227a130c0cca264f56b6ffb2ed48d17
+Author: neelafarz
+Date:   2026-12-07 01:40:05 -0600
+
+Add floss to crown prep, shift its tray right, and make the impression step a text step
+
+Crown prep now checks the contacts with floss before the bite paper. The top row of the tray sits further right and the
+curing light is larger. The final impression step is a text step about an impression or a digital scan, with a popup
+about a temporary crown or a same-day crown. The guide text says the same.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 276e5ab1b33173c03e0e1b97c53136539c081d80
+Author: neelafarz
+Date:   2026-12-07 01:31:22 -0600
+
+Add the crown prep pictures and tray, the extraction tray with curette and gauze, and rework the crown prep steps
+
+Crown prep gets its 6 tool pictures, 11 close-up pictures and a laid-out tray. It now has a curing step after the build-up,
+separate retraction cord and packing steps, no temporary crown material step, and a close-up through the cement. Extraction
+gets its curette and gauze pictures and a laid-out tray.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit b898c47865f44b6c9091346bf7e30411088b8481
+Author: neelafarz
+Date:   2026-12-07 00:21:50 -0600
+
+Reword the etch and bond messages so the dentist performs the step
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 5c3d0e2a17ec681bac5abfc501cfe315a39e5c50
+Author: neelafarz
+Date:   2026-12-07 00:06:44 -0600
+
+Make the handpiece steps automatic in crown prep and remove the handpiece decoy from extraction
+
+Drilling and refining now happen on their own as message-only steps, so the trays hold only tools the assistant passes.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 82985078b522cc947afcf61e2f7155f1454307ab
+Author: neelafarz
+Date:   2026-12-06 21:39:07 -0600
+
+Add a playable extraction draft with the close-up zoom
+
+Extraction stays wide through numbing and the numbness check, zooms in at the elevator, and zooms out for the gauze.
+Its close-up pictures and some tool art are still to be made. Spec, plan and tests updated.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit b7c3246aa72e9ffdc0e95cedaf5646cd1bb32111
+Author: neelafarz
+Date:   2026-12-06 21:00:39 -0600
+
+Make crown prep playable with the close-up zoom, and update the procedure list
+
+Crown prep stays wide until the reduction step, zooms in through the final impression, and zooms out for the
+temporary crown. Its close-up pictures and some tool art are still to be made. Spec and plan updated.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 1190855e1349d2cb9684e0f4c9cd85a692042c12
+Author: neelafarz
+Date:   2026-12-06 20:33:00 -0600
+
+Show the whole filling close-up at a fixed size, and rework the crown prep steps
+
+The close-up picture is no longer cropped, with soft side edges. Crown prep now follows the Developer's
+office workflow: pre-op impression first, a build-up step with pulp cap info, and the shade guide moved
+into the intro text.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 79a1c03e82a75bf9368cdb47f732e5ae85c95394
+Author: neelafarz
+Date:   2026-12-06 19:54:09 -0600
+
+Add the filling close-up zoom with 18 tooth pictures, and a draft crown prep guide
+
+The view zooms into the mouth when the matrix is picked, shows each step's tool then its lasting state,
+and zooms back out before floss. Crown prep gets a draft data file whose steps show in the Procedures guide.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 86e7bb9bbbcc2d99957d6e6c8b99fdc18e840e43
+Author: neelafarz
+Date:   2026-12-06 19:13:20 -0600
+
+Cut crown seat and root canal from this build and move the coming-soon tiles last
+
+Crown seat and root canal stay on the menu as coming soon for later development.
+Menu order is now Filling, Crown Prep, Extraction, Sterilization, Crown Seat, Root Canal.
+The smoke test finds the Sterilization tile by name instead of by position.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit f16e571a67422e1a79ae33e81dae06f354c7d1f0
+Author: neelafarz
+Date:   2026-11-30 15:43:17 -0600
+
+Add the plan, updated commit log, and the two latest transcripts
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 commit 62ef2f385e19f82a1171583e0770ad99da442894
 Author: neelafarz
 Date:   2026-11-16 21:38:46 -0600
@@ -6,7 +154,6 @@ Add a prompt to the filling message box, remove the glow on the sort screen, and
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 5399be97e6b8dc1560b8b98fcf30135e3dec477a
 Author: neelafarz
 Date:   2026-11-16 21:31:59 -0600
@@ -15,7 +162,6 @@ Darken the sort backdrop, merge the sort text into one white message box, and us
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit deb28f8995875cf93727b7b12dca91f52df5767a
 Author: neelafarz
 Date:   2026-11-16 21:17:17 -0600
@@ -24,7 +170,6 @@ Use the new counter backdrop, stand the sort bins on the counter, and enlarge th
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 531afbc60323660c93311440a42c5cc223c6f2c5
 Author: neelafarz
 Date:   2026-11-16 21:09:41 -0600
@@ -33,7 +178,6 @@ Fix the message box height, raise the drill hand, and enlarge the sterile bags
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 63610fa0447047c9ad921b86bcac5ec7f67dde34
 Author: neelafarz
 Date:   2026-11-16 21:04:27 -0600
@@ -42,7 +186,6 @@ Swap the matrix and etchant positions so the etchant sits next to the bonding ag
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit ced6920728a52684dc1cbda464e5aecea0ff2038
 Author: neelafarz
 Date:   2026-11-16 21:02:16 -0600
@@ -51,7 +194,6 @@ Put the sterile room picture behind the sterilization sort game
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit e0d6ef6723dba0bf99803a173bd49acf79c37adb
 Author: neelafarz
 Date:   2026-11-16 20:59:20 -0600
@@ -60,7 +202,6 @@ Shrink the etchant and bonding tools, move the composite dispenser lower, and dr
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b846adb73bd1f34071302adc90a6fcf5d772ad20
 Author: neelafarz
 Date:   2026-11-16 20:52:57 -0600
@@ -69,7 +210,6 @@ Add the sort bin images and preload every mode image at startup
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 1e58bf1a61778eed7f33dc172aed9e4db96a1129
 Author: neelafarz
 Date:   2026-11-16 20:32:33 -0600
@@ -78,7 +218,6 @@ Anchor the dentist hand to the patient's center so the fingertip lands in the mo
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b6133815cd4f77884d269f1a27fd5f2636ceb180
 Author: neelafarz
 Date:   2026-11-16 20:28:20 -0600
@@ -87,7 +226,6 @@ Add the ten sterilization tool images, trimmed, and show them larger
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 0a4843aa33be1dcf57df95e711d355cd6f4b5afa
 Author: neelafarz
 Date:   2026-11-16 20:23:54 -0600
@@ -96,7 +234,6 @@ Enlarge and respace the filling tray, deepen the scene blue, and update the ster
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b2a21596194afefcbe7a8558145af9404c7f3e1b
 Author: neelafarz
 Date:   2026-11-16 20:00:39 -0600
@@ -105,7 +242,6 @@ Add a Sterilization guide with bin explanations and sterile technique, and a cle
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 0d60a89926687c3070e194c6fd1b7aaf0203b0b8
 Author: neelafarz
 Date:   2026-11-16 19:52:25 -0600
@@ -114,7 +250,6 @@ Raise the working hand into the mouth and add background text to the Filling gui
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit caf9a6fdddb54feb3fd79535c84d0c1da166d87f
 Author: neelafarz
 Date:   2026-11-10 00:22:55 -0600
@@ -123,7 +258,6 @@ Raise the dentist hand in the scene
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 8da813357e2d0b5bed42f84716c222ad50edb43a
 Author: neelafarz
 Date:   2026-11-10 00:20:13 -0600
@@ -132,7 +266,6 @@ Use one generic glove for the open hand and the cleaner working hand
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 40e9ce81cac8cfdb15798910ceb70fb123ee108e
 Author: neelafarz
 Date:   2026-11-10 00:14:20 -0600
@@ -141,7 +274,6 @@ Enlarge the dentist hand, move it right, and credit the logo to Canva separately
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 2959a8e6bb0de6d554b9ae2cfb20fe01960cc9f8
 Author: neelafarz
 Date:   2026-11-09 23:28:22 -0600
@@ -150,7 +282,6 @@ Restyle the whole UI as soft neumorphic lavender with the final logo and tooth m
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 8dced621f91524a72c11493e31de6a42d2df2275
 Author: neelafarz
 Date:   2026-11-09 22:29:00 -0600
@@ -159,7 +290,6 @@ Keep the patients' shirt colors and make the patient larger in the scene
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 097ff09411147202fffa27975af5752f7cea108c
 Author: neelafarz
 Date:   2026-11-09 22:20:46 -0600
@@ -168,7 +298,6 @@ Match the commit log to its earlier format
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 0435b6399b87eaa2674f8c08deaea63e85e34b14
 Author: neelafarz
 Date:   2026-11-09 22:20:38 -0600
@@ -177,7 +306,6 @@ Update commit log
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit a7881664999ef280e81eb1b63df710688a6b2756
 Author: neelafarz
 Date:   2026-11-09 22:20:38 -0600
@@ -186,7 +314,6 @@ Add transcript of the game-building session
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 543e02c7bd7c030308b6124e2a16bcb8a2424c72
 Author: neelafarz
 Date:   2026-11-09 22:18:15 -0600
@@ -195,7 +322,6 @@ Use the Dental Clinic soundtrack (2.5 minutes)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 1e302d3f01522f2fd6bf6c6e0116137bf3df1dbe
 Author: neelafarz
 Date:   2026-11-09 22:04:34 -0600
@@ -204,7 +330,6 @@ Credit the game's creators in Settings
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 7653efac4bd20e0669b09c7a66dbdf43d51d07ae
 Author: neelafarz
 Date:   2026-11-09 22:04:22 -0600
@@ -213,7 +338,6 @@ Let the soundtrack be a list of tracks that play in order
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit e2a4b9878bd8a98c471dada9e6d38754d12a9592
 Author: neelafarz
 Date:   2026-11-09 21:58:13 -0600
@@ -222,7 +346,6 @@ Shrink the placement instruments and rearrange the tray's right side
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 98fa422f570c9bdfb49ccd805448e366c8d82237
 Author: neelafarz
 Date:   2026-11-09 21:54:09 -0600
@@ -231,7 +354,6 @@ Replace the soundtrack with Autumn Morning
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 9932605a99db4a0b46eac277adfa5b5eed1c00a2
 Author: neelafarz
 Date:   2026-11-09 21:51:15 -0600
@@ -240,7 +362,6 @@ Swap matrix and etch slots, fix tilted tools flying sideways, pause music with t
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit dd1cf3c859cd2899a7e7819f795721448ae16f45
 Author: neelafarz
 Date:   2026-11-09 21:48:05 -0600
@@ -249,7 +370,6 @@ Add four Canva patients that take turns, with opposite-skin hands
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit dcc62874e64a58593e962acaa740347784200b23
 Author: neelafarz
 Date:   2026-11-09 21:22:47 -0600
@@ -258,7 +378,6 @@ Pair opposite skin tones, add sunglasses, stop music after a round, pause on hid
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b2da04cae4177747098442a063cc5b16b37df38f
 Author: neelafarz
 Date:   2026-11-09 21:17:21 -0600
@@ -267,7 +386,6 @@ Expand Settings credits and record music and art sources
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 2dd7c4fd56bb35c803b9ffbcfdf26b88b99b0bf3
 Author: neelafarz
 Date:   2026-11-09 21:16:29 -0600
@@ -276,7 +394,6 @@ Add documentary loop soundtrack and credit
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit c3f554dea603de9870407a23ec166c8029cf0d05
 Author: neelafarz
 Date:   2026-11-09 21:15:43 -0600
@@ -285,7 +402,6 @@ Add no-drill working hand and Settings volume sliders for effects and music
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 6f1e4b8bd2c54b72fefb52773e3ef2d4b01bdad3
 Author: neelafarz
 Date:   2026-11-09 21:05:00 -0600
@@ -294,7 +410,6 @@ Add synthesized sounds for correct, wrong and timeout
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 79696abe3205ec88c64fafe14cbe5697df12c1fc
 Author: neelafarz
 Date:   2026-11-09 21:03:20 -0600
@@ -303,7 +418,6 @@ Lower the working hand so the instrument tip lands in the mouth
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit ad3c31be0d23960949b54b47b3638b32d14f6098
 Author: neelafarz
 Date:   2026-11-09 18:27:12 -0600
@@ -319,7 +433,6 @@ hanging.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit dae5c546d347c73f2685375312189f07a19b0b8e
 Author: neelafarz
 Date:   2026-11-09 18:10:16 -0600
@@ -334,7 +447,6 @@ the hand swap and that the patient image loads.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b7ba80b3300a38a6c5dd0386533e999c5d43bad8
 Author: neelafarz
 Date:   2026-11-09 17:52:31 -0600
@@ -350,7 +462,6 @@ license questions still to verify.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 05600f5f29a76013c5a3d364d003fe0220f6cddb
 Author: neelafarz
 Date:   2026-11-09 17:45:52 -0600
@@ -364,7 +475,6 @@ image falls back to its name.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit ba83098ddfe0763c361592992b8af67aa813631e
 Author: neelafarz
 Date:   2026-11-09 17:39:48 -0600
@@ -375,7 +485,6 @@ Completes the eight-tool set for the composite filling tray.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit d308379f3e631474c1f023012a1205b0ea71ccbe
 Author: neelafarz
 Date:   2026-11-09 17:27:25 -0600
@@ -389,7 +498,6 @@ scroll inside their section, with the scene giving way so the tray fits.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b944169b6bdb22caa7626993ee02e53399630d3c
 Author: neelafarz
 Date:   2026-11-09 17:22:10 -0600
@@ -403,7 +511,6 @@ uncommitted edit to pitch.md.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 21d6d7156db41c657be1966964a6532ff5f67c9f
 Author: neelafarz
 Date:   2026-11-09 17:22:10 -0600
@@ -419,7 +526,6 @@ art is placeholder except three tool images.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 083ead6257e23a47a5fc07e027fb051806a25723
 Author: neelafarz
 Date:   2026-11-01 22:49:34 -0600
@@ -430,7 +536,6 @@ Git log with commit IDs, dates, and full messages, without code.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit d3a6e834b5a3b22922230d52f7d58d9f7c8783c9
 Author: neelafarz
 Date:   2026-11-01 22:49:34 -0600
@@ -439,7 +544,6 @@ Add transcript of ideation and pitch session
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 52da011297299dafb9c7836114e938c09026274c
 Author: neelafarz
 Date:   2026-11-01 22:47:08 -0600
@@ -451,7 +555,6 @@ usage-terms note are in research.md.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit b40ad790bede1ede201165707d763e85ca7f38b1
 Author: neelafarz
 Date:   2026-11-01 22:47:08 -0600
@@ -464,7 +567,6 @@ reference/. Logo credit and Canva terms note added to research.md.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
 commit 33986e2a80414f49fe14c2a735ab8bd0c1da0aa7
 Author: neelafarz
 Date:   2026-11-01 15:26:23 -0600
@@ -477,4 +579,3 @@ pitch.md is not included here because it was edited before the first commit.
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 
-----------------------------------------
