@@ -13,7 +13,7 @@
     ],
     "stepsIntro": "The crown prep procedure, in order:",
     "after": [
-      "The final impression or scan goes to a dental lab, which makes the permanent crown. The patient returns in a few weeks, when the temporary crown comes off and the permanent crown is tried in and seated (the crown seat procedure). If the office makes crowns the same day, the permanent crown is made while the patient waits and the procedure moves straight into the crown seat."
+      "The final impression or scan is used to make the crown. Depending on the office, the dentist either has a temporary crown made for the patient or makes the crown the same day. With a temporary crown, the impression or scan goes to a dental lab, and the patient returns in a few weeks to have the temporary crown removed and the permanent crown tried in and seated (the crown seat procedure). With a same-day crown, the permanent crown is made while the patient waits and the procedure moves straight into the crown seat."
     ]
   },
   "prompt": "Pass the correct next instrument to the dentist.",
@@ -24,9 +24,9 @@
       "label": "Curing light",
       "image": "assets/tools/curing-light.png",
       "layout": {
-        "x": 9,
+        "x": 17,
         "y": 34,
-        "h": 50,
+        "h": 60,
         "rot": -3
       }
     },
@@ -35,7 +35,7 @@
       "label": "Cord packing instrument",
       "image": "assets/tools/cord-packer.png",
       "layout": {
-        "x": 19,
+        "x": 29,
         "y": 34,
         "h": 50,
         "rot": -2
@@ -46,7 +46,7 @@
       "label": "Build-up material",
       "image": "assets/tools/buildup-material.png",
       "layout": {
-        "x": 29,
+        "x": 40,
         "y": 34,
         "h": 40,
         "rot": 3
@@ -57,8 +57,8 @@
       "label": "Retraction cord",
       "image": "assets/tools/retraction-cord.png",
       "layout": {
-        "x": 45,
-        "y": 36,
+        "x": 55,
+        "y": 38,
         "h": 28,
         "rot": 0
       }
@@ -68,21 +68,21 @@
       "label": "Pre-op impression material in a tray",
       "image": "assets/tools/preop-impression.png",
       "layout": {
-        "x": 72,
+        "x": 77,
         "y": 34,
-        "h": 40,
+        "h": 36,
         "rot": -3
       }
     },
     {
-      "id": "final-impression",
-      "label": "Final impression material in a tray (or digital scanner)",
-      "image": "assets/tools/final-impression.png",
+      "id": "floss",
+      "label": "Floss",
+      "image": "assets/tools/floss.png",
       "layout": {
-        "x": 22,
+        "x": 24,
         "y": 76,
-        "h": 36,
-        "rot": 3
+        "h": 28,
+        "rot": 4
       }
     },
     {
@@ -90,7 +90,7 @@
       "label": "Temporary cement",
       "image": "assets/tools/temporary-cement.png",
       "layout": {
-        "x": 52,
+        "x": 50,
         "y": 76,
         "h": 30,
         "rot": -2
@@ -101,7 +101,7 @@
       "label": "Articulating paper",
       "image": "assets/tools/articulating-paper.png",
       "layout": {
-        "x": 82,
+        "x": 79,
         "y": 76,
         "h": 26,
         "rot": 90
@@ -221,14 +221,13 @@
       }
     },
     {
-      "id": "final-impression",
-      "pick": "final-impression",
-      "hint": "",
-      "popup": "Depending on the office, the dentist takes an impression or a digital scan for this part, in order to make the crown.",
+      "id": "impression-or-scan",
+      "pick": null,
+      "popup": "After the impression or scan, the dentist will either have a temporary crown made for the patient or make the crown the same day. Which one happens depends on the office.",
       "result": {
         "scene": "crown-prep-10-cord",
-        "message": "The final impression or scan captures the prepared tooth. It is used to make the permanent crown.",
-        "durationMs": 1400
+        "message": "Depending on the office, the dentist has you take an impression or a digital scan of the prepared tooth. It is used to make the crown.",
+        "durationMs": 3000
       }
     },
     {
@@ -250,10 +249,19 @@
       }
     },
     {
+      "id": "floss",
+      "pick": "floss",
+      "hint": "",
+      "view": "wide",
+      "result": {
+        "scene": "crown-prep-contacts",
+        "message": "Checking the contacts."
+      }
+    },
+    {
       "id": "check",
       "pick": "articulating-paper",
       "hint": "",
-      "view": "wide",
       "result": {
         "scene": "crown-prep-checked",
         "message": "Checking the bite."
