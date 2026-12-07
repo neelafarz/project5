@@ -122,16 +122,24 @@
       "hint": "",
       "popup": "If a tooth is stubborn, broken or has several roots, the dentist may section it with a handpiece or remove it surgically. This varies by dentist and case.",
       "result": {
-        "scene": "extraction-02-loosened",
+        "scene": "extraction-04-loosened",
         "message": "The dentist loosens the tooth from the bone and gum.",
         "lead": [
           {
-            "scene": "extraction-01-elevator",
+            "scene": "extraction-01-intact",
             "ms": 700
+          },
+          {
+            "scene": "extraction-02-elevator-right",
+            "ms": 1000
+          },
+          {
+            "scene": "extraction-03-elevator-left",
+            "ms": 1000
           }
         ],
         "view": "close",
-        "durationMs": 1400
+        "durationMs": 4100
       }
     },
     {
@@ -139,15 +147,23 @@
       "pick": "extraction-forceps",
       "hint": "",
       "result": {
-        "scene": "extraction-04-socket",
+        "scene": "extraction-08-socket",
         "message": "The dentist lifts the tooth out with the forceps.",
         "lead": [
           {
-            "scene": "extraction-03-forceps",
+            "scene": "extraction-05-forceps-grip",
             "ms": 700
+          },
+          {
+            "scene": "extraction-06-forceps-pull",
+            "ms": 900
+          },
+          {
+            "scene": "extraction-07-forceps-lift",
+            "ms": 900
           }
         ],
-        "durationMs": 1400
+        "durationMs": 3900
       }
     },
     {
@@ -156,15 +172,15 @@
       "hint": "",
       "popup": "Depending on the case, the dentist may place a bone graft or sutures (stitches) after cleaning the socket.",
       "result": {
-        "scene": "extraction-06-cleaned",
+        "scene": "extraction-08-socket",
         "message": "The dentist cleans the socket.",
         "lead": [
           {
-            "scene": "extraction-05-curette",
-            "ms": 700
+            "scene": "extraction-09-curette",
+            "ms": 1400
           }
         ],
-        "durationMs": 1400
+        "durationMs": 2800
       }
     },
     {
