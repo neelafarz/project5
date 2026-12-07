@@ -22,37 +22,79 @@
     {
       "id": "explorer",
       "label": "Explorer",
-      "image": "assets/sort/explorer.png"
+      "image": "assets/sort/explorer.png",
+      "layout": {
+        "x": 26,
+        "y": 36,
+        "h": 50,
+        "rot": 2
+      }
     },
     {
       "id": "elevator",
       "label": "Elevator",
-      "image": "assets/sort/elevator.png"
+      "image": "assets/sort/elevator.png",
+      "layout": {
+        "x": 38.5,
+        "y": 36,
+        "h": 50,
+        "rot": -1
+      }
     },
     {
       "id": "extraction-forceps",
       "label": "Extraction forceps",
-      "image": "assets/sort/extraction-forceps.png"
+      "image": "assets/sort/extraction-forceps.png",
+      "layout": {
+        "x": 55,
+        "y": 36,
+        "h": 53,
+        "rot": 2
+      }
     },
     {
       "id": "curette",
       "label": "Surgical curette",
-      "image": "assets/tools/curette.png"
+      "image": "assets/tools/curette.png",
+      "layout": {
+        "x": 14,
+        "y": 36,
+        "h": 50,
+        "rot": -2
+      }
     },
     {
       "id": "gauze",
       "label": "Gauze",
-      "image": "assets/tools/gauze.png"
+      "image": "assets/tools/gauze.png",
+      "layout": {
+        "x": 50,
+        "y": 77,
+        "h": 24,
+        "rot": -4
+      }
     },
     {
       "id": "dental-mirror",
       "label": "Mouth mirror",
-      "image": "assets/sort/dental-mirror.png"
+      "image": "assets/sort/dental-mirror.png",
+      "layout": {
+        "x": 71,
+        "y": 36,
+        "h": 50,
+        "rot": -3
+      }
     },
     {
       "id": "cotton-pliers",
       "label": "Cotton pliers",
-      "image": "assets/sort/cotton-pliers.png"
+      "image": "assets/sort/cotton-pliers.png",
+      "layout": {
+        "x": 85,
+        "y": 36,
+        "h": 48,
+        "rot": 2
+      }
     }
   ],
   "steps": [

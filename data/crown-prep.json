@@ -20,39 +20,92 @@
   "startScene": "crown-prep-start",
   "tray": [
     {
-      "id": "preop-impression",
-      "label": "Pre-op impression material in a tray",
-      "image": "assets/tools/preop-impression.png"
+      "id": "curing-light",
+      "label": "Curing light",
+      "image": "assets/tools/curing-light.png",
+      "layout": {
+        "x": 9,
+        "y": 34,
+        "h": 50,
+        "rot": -3
+      }
+    },
+    {
+      "id": "cord-packer",
+      "label": "Cord packing instrument",
+      "image": "assets/tools/cord-packer.png",
+      "layout": {
+        "x": 19,
+        "y": 34,
+        "h": 50,
+        "rot": -2
+      }
     },
     {
       "id": "buildup-material",
       "label": "Build-up material",
-      "image": "assets/tools/buildup-material.png"
+      "image": "assets/tools/buildup-material.png",
+      "layout": {
+        "x": 29,
+        "y": 34,
+        "h": 40,
+        "rot": 3
+      }
     },
     {
-      "id": "cord-packer",
-      "label": "Retraction cord and packing instrument",
-      "image": "assets/tools/cord-packer.png"
+      "id": "retraction-cord",
+      "label": "Retraction cord",
+      "image": "assets/tools/retraction-cord.png",
+      "layout": {
+        "x": 45,
+        "y": 36,
+        "h": 28,
+        "rot": 0
+      }
+    },
+    {
+      "id": "preop-impression",
+      "label": "Pre-op impression material in a tray",
+      "image": "assets/tools/preop-impression.png",
+      "layout": {
+        "x": 72,
+        "y": 34,
+        "h": 40,
+        "rot": -3
+      }
     },
     {
       "id": "final-impression",
       "label": "Final impression material in a tray (or digital scanner)",
-      "image": "assets/tools/final-impression.png"
-    },
-    {
-      "id": "provisional-material",
-      "label": "Provisional crown material",
-      "image": "assets/tools/provisional-material.png"
+      "image": "assets/tools/final-impression.png",
+      "layout": {
+        "x": 22,
+        "y": 76,
+        "h": 36,
+        "rot": 3
+      }
     },
     {
       "id": "temporary-cement",
       "label": "Temporary cement",
-      "image": "assets/tools/temporary-cement.png"
+      "image": "assets/tools/temporary-cement.png",
+      "layout": {
+        "x": 52,
+        "y": 76,
+        "h": 30,
+        "rot": -2
+      }
     },
     {
       "id": "articulating-paper",
       "label": "Articulating paper",
-      "image": "assets/tools/articulating-paper.png"
+      "image": "assets/tools/articulating-paper.png",
+      "layout": {
+        "x": 82,
+        "y": 76,
+        "h": 26,
+        "rot": 90
+      }
     }
   ],
   "steps": [
@@ -62,7 +115,7 @@
       "hint": "",
       "result": {
         "scene": "crown-prep-preop-impression",
-        "message": "The pre-op impression is taken before the tooth is changed. It is used later to make the temporary crown."
+        "message": "The pre-op impression is taken before the tooth is changed. It is used to make the temporary crown."
       }
     },
     {
@@ -78,16 +131,20 @@
       "id": "reduce",
       "pick": null,
       "result": {
-        "scene": "crown-prep-02-reduced",
+        "scene": "crown-prep-03-reduced",
         "message": "The dentist reduces the tooth on every side to make room for the crown.",
-        "durationMs": 2000,
         "lead": [
           {
-            "scene": "crown-prep-01-bur",
+            "scene": "crown-prep-01-intact",
             "ms": 700
+          },
+          {
+            "scene": "crown-prep-02-bur",
+            "ms": 1400
           }
         ],
-        "view": "close"
+        "view": "close",
+        "durationMs": 3500
       }
     },
     {
@@ -96,42 +153,67 @@
       "hint": "",
       "popup": "Sometimes the decay is deep and reaches close to the nerve. The dentist may place a pulp cap first, a protective liner over the closest area, then do the build-up. Whether this is done, and what material is used, varies by dentist and case.",
       "result": {
-        "scene": "crown-prep-04-buildup",
+        "scene": "crown-prep-06-built-up",
         "message": "If the cavity went deep, the dentist builds the tooth back up so the crown has enough tooth to hold onto.",
-        "durationMs": 2000,
         "lead": [
           {
-            "scene": "crown-prep-03-buildup-tool",
+            "scene": "crown-prep-04-buildup-tool",
             "ms": 700
           }
-        ]
+        ],
+        "durationMs": 1400
+      }
+    },
+    {
+      "id": "cure-buildup",
+      "pick": "curing-light",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-06-built-up",
+        "message": "Curing time depends on the doctor and the material.",
+        "lead": [
+          {
+            "scene": "crown-prep-05-cure-light",
+            "ms": 2000
+          }
+        ],
+        "durationMs": 3000
       }
     },
     {
       "id": "refine",
       "pick": null,
       "result": {
-        "scene": "crown-prep-06-refined",
+        "scene": "crown-prep-08-refined",
         "message": "The dentist smooths the tooth and refines the margin.",
         "lead": [
           {
-            "scene": "crown-prep-05-refine-bur",
-            "ms": 700
+            "scene": "crown-prep-07-refine-bur",
+            "ms": 1400
           }
         ],
-        "durationMs": 2000
+        "durationMs": 2800
       }
     },
     {
       "id": "cord",
+      "pick": "retraction-cord",
+      "hint": "",
+      "result": {
+        "scene": "crown-prep-08-refined",
+        "message": "The dentist cuts a length of retraction cord."
+      }
+    },
+    {
+      "id": "cord-pack",
       "pick": "cord-packer",
       "hint": "",
       "result": {
-        "scene": "crown-prep-08-cord",
-        "message": "Retraction cord is packed around the tooth to expose the margin.",
+        "scene": "crown-prep-10-cord",
+        "message": "The cord is packed around the tooth to expose the margin.",
         "lead": [
           {
-            "scene": "crown-prep-07-cord-packing",
+            "scene": "crown-prep-09-packing",
             "ms": 700
           }
         ],
@@ -144,32 +226,16 @@
       "hint": "",
       "popup": "Depending on the office, the dentist takes an impression or a digital scan for this part, in order to make the crown.",
       "result": {
-        "scene": "crown-prep-10-prepared",
+        "scene": "crown-prep-10-cord",
         "message": "The final impression or scan captures the prepared tooth. It is used to make the permanent crown.",
-        "lead": [
-          {
-            "scene": "crown-prep-09-impression-tray",
-            "ms": 700
-          }
-        ],
         "durationMs": 1400
       }
-    },
-    {
-      "id": "provisional",
-      "pick": "provisional-material",
-      "hint": "",
-      "result": {
-        "scene": "crown-prep-provisional",
-        "message": "The assistant makes the temporary crown from the pre-op impression."
-      },
-      "view": "wide"
     },
     {
       "id": "trim",
       "pick": null,
       "result": {
-        "scene": "crown-prep-trimmed",
+        "scene": "crown-prep-10-cord",
         "message": "The dentist trims and polishes the temporary crown.",
         "durationMs": 2000
       }
@@ -179,7 +245,7 @@
       "pick": "temporary-cement",
       "hint": "",
       "result": {
-        "scene": "crown-prep-cemented",
+        "scene": "crown-prep-11-temp-crown",
         "message": "The temporary crown is cemented on."
       }
     },
@@ -187,6 +253,7 @@
       "id": "check",
       "pick": "articulating-paper",
       "hint": "",
+      "view": "wide",
       "result": {
         "scene": "crown-prep-checked",
         "message": "Checking the bite."
