@@ -22,16 +22,16 @@ Going Chairside is a mobile-first browser game, a study aid for learning the gen
 
 | # | Mode | Engine | Phase |
 |---|------|--------|-------|
-| 1 | Extraction | Procedure | open (provisional: Phase 4, cut first if time runs short) |
+| 1 | Extraction | Procedure | 4 (still in scope; cut first if time runs short) |
 | 2 | Composite filling | Procedure | 2 (MVP) |
 | 3 | Crown prep | Procedure | 3 |
-| 4 | Crown seat | Procedure | 4, stretch |
-| 5 | Root canal | Procedure | 4, stretch |
+| 4 | Crown seat | Procedure | later development (stays on the menu as "coming soon") |
+| 5 | Root canal | Procedure | later development (stays on the menu as "coming soon") |
 | 6 | Sterilization sort | Sort | 3 |
 
 Modes not yet built show "coming soon." The game always states that it is a study aid and that steps vary by dentist, office, and state.
 
-**Procedure modes (1 to 5).** The player sees the scene as the assistant: the dentist's arm, a patient with an open mouth, and a tray of tools. At each step the dentist holds out an empty hand and a 10-second countdown runs. The player taps the correct tool or material, it flies to the dentist's hand, and the scene advances. Popups note where a step varies by dentist.
+**Procedure modes (1 to 5).** The player sees the scene as the assistant: the dentist's arm, a patient with an open mouth, and a tray of tools. At each step the dentist holds out an empty hand and a 10-second countdown runs. The player taps the correct tool or material, it flies to the dentist's hand, and the scene advances. **(planned, from the Nov dentist playtest)** The scene starts wide on the patient and dentist. After the first correct pick the view zooms into the mouth and crossfades to a side cross-section of a molar that changes after every step, so the player can see which step they are on. After the final step the view zooms back out. The tooth is built from stacked transparent layers on one shared base molar (cavity, matrix, wedge, etchant, bond, composite layers, curing glow, and so on). Each step's scene in the procedure file lists its visible layers. Other procedures reuse the layers and add a few of their own, plus an extra base where the tooth itself changes (reduced tooth for crown prep, pulp chamber for root canal, socket for extraction). Popups note where a step varies by dentist.
 
 **Sterilization sort (mode 6).** The game shows one tool at a time, and the player taps either the **ultrasonic cleaner** or **heat sterilization** (for example, handpieces go to heat sterilization). The result is a time-based score out of 100. It is a short minigame that trains the same recall skill as the procedures.
 
@@ -43,7 +43,7 @@ Modes not yet built show "coming soon." The game always states that it is a stud
 
 Screens follow the Developer's frames (opening, selection, game, sterilization sort, end). Approved:
 - **Opening screen:** the logo and three buttons, Begin, Procedures, Settings. Begin opens the selection screen.
-- **Selection screen:** a home icon, "Overall Accuracy" at the top right, the disclaimer box, and six tiles in this order: Filling, Crown Prep, Crown Seat, Root Canal, Extraction, Sterilization. Unbuilt modes read "coming soon" and cannot be started.
+- **Selection screen:** a home icon, "Overall Accuracy" at the top right, the disclaimer box, and six tiles in this order: Filling, Crown Prep, Extraction, Sterilization, Crown Seat, Root Canal (the two coming-soon tiles last). Unbuilt modes read "coming soon" and cannot be started.
 - **Game screens:** back arrow, countdown, pause button, a hint box, then the scene and tray (procedures) or the item and two bins (sort).
 - **End screen:** stars, the score as a percent labeled "Accuracy," and Play Again, New Game, Home.
 - The disclaimer is shown, word for word, on the opening screen, the selection screen, and an intro screen before every game: "This game is a simplified study aid. Tools, materials, and procedure steps vary by dentist, office, and patient needs. It is not a substitute for clinical training or office protocols." The countdown does not begin until the player taps Start on the intro screen.

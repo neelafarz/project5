@@ -18,20 +18,6 @@
       "built": false
     },
     {
-      "id": "crown-seat",
-      "title": "Crown Seat",
-      "engine": "procedure",
-      "data": null,
-      "built": false
-    },
-    {
-      "id": "root-canal",
-      "title": "Root Canal",
-      "engine": "procedure",
-      "data": null,
-      "built": false
-    },
-    {
       "id": "extraction",
       "title": "Extraction",
       "engine": "procedure",
@@ -44,6 +30,20 @@
       "engine": "sort",
       "data": "data/sterilization.json",
       "built": true
+    },
+    {
+      "id": "crown-seat",
+      "title": "Crown Seat",
+      "engine": "procedure",
+      "data": null,
+      "built": false
+    },
+    {
+      "id": "root-canal",
+      "title": "Root Canal",
+      "engine": "procedure",
+      "data": null,
+      "built": false
     }
   ],
   "credits": [

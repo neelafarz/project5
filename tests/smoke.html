@@ -66,7 +66,7 @@
     $('[data-goto="selection"]').click();
     const tiles = $$('[data-slot="modes"] .tile');
     check('selection has six tiles in the frame order',
-      tiles.map((t) => t.textContent.replace(' (coming soon)', '')).join() === 'Filling,Crown Prep,Crown Seat,Root Canal,Extraction,Sterilization');
+      tiles.map((t) => t.textContent.replace(' (coming soon)', '')).join() === 'Filling,Crown Prep,Extraction,Sterilization,Crown Seat,Root Canal');
     check('only Filling and Sterilization are playable',
       tiles.filter((t) => !t.disabled).map((t) => t.textContent).join() === 'Filling,Sterilization');
     check('disclaimer shows on the selection screen',
@@ -157,7 +157,7 @@
     const binsEnabled = () => $$('.bin:not(:disabled)').length > 0;
     const otherBin = (item) => sort.bins.find((b) => b.id !== item.bin).id;
 
-    tiles[5].click();
+    tiles.find((t) => t.textContent === 'Sterilization').click();
     await wait(300);
     check('sort intro shows the instructions, the footnote and the disclaimer',
       visible('intro') && $('[data-screen="intro"] [data-slot="instructions"]').textContent === sort.instructions
