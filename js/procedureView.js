@@ -31,6 +31,9 @@ export class ProcedureView {
   start() {
     this.#buildTray();
     this.#chooseCast();
+    // The screen is shared by every procedure, so a run quit mid close-up leaves it zoomed in.
+    // Every run begins wide, with the patient and hand showing.
+    this.#setView('wide');
     this.#preloadScenes();
     this.#setScene(this.data.startScene);
     this.run.start(performance.now());
