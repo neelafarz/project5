@@ -64,6 +64,17 @@
     check('Procedures guide explains both sterilization bins and the technique',
       $$('[data-slot="guide"] h4').filter((h) => h.textContent !== 'Sources').length === 3
       && $$('[data-slot="guide"] ul li').length >= 10 + 3);
+    const guideTabs = $$('[data-slot="guide-tabs"] [role="tab"]');
+    const panels = $$('[data-slot="guide"] .guide-panel');
+    const shownPanels = () => panels.filter((p) => !p.hidden).map((p) => p.querySelector('h3').textContent).join();
+    check('Procedures has one tab per mode and shows the first mode (Filling) at first',
+      guideTabs.map((t) => t.textContent).join() === 'Filling,Crown Prep,Extraction,Sterilization'
+      && shownPanels() === 'Filling' && guideTabs[0].getAttribute('aria-selected') === 'true');
+    guideTabs[2].click();
+    check('tapping a tab shows only that mode, and marks the tab chosen',
+      shownPanels() === 'Extraction' && guideTabs[2].getAttribute('aria-selected') === 'true'
+      && guideTabs[0].getAttribute('aria-selected') === 'false');
+    guideTabs[0].click();
     const sourceLinks = $$('[data-slot="guide"] a');
     check('every guide ends with Sources, and every link is a web address that opens in a new tab',
       $$('[data-slot="guide"] h4').filter((h) => h.textContent === 'Sources').length === 4

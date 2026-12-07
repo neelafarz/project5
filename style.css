@@ -90,6 +90,10 @@ h2, h3 { font-weight: 800; }
 
 /* ---- Procedures guide ---- */
 [data-slot="guide"] li { margin-bottom: 4px; }
+/* Tabs: one chip per mode. The chosen tab sinks in and the others stay raised. Chips wrap on a narrow phone. */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { min-height: 40px; padding: 6px 16px; font-size: 0.9rem; box-shadow: var(--raise-small); }
+.tab[aria-selected="true"] { background: var(--accent); box-shadow: var(--press); }
 
 /* ---- Tools list: a picture on the left, the name and use on the right ---- */
 .tool-card { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding: 12px 14px; border-radius: 22px; box-shadow: var(--press); }

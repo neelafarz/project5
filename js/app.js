@@ -164,21 +164,49 @@ function sourcesList(sources) {
   return [el('h4', 'Sources'), el('p', sources.note), list];
 }
 
+// Shows one mode's guide at a time: the chosen tab is highlighted and only its panel is visible.
+function selectGuideTab(index) {
+  $('[data-slot="guide-tabs"]').querySelectorAll('[role="tab"]').forEach((tab, i) => {
+    tab.setAttribute('aria-selected', String(i === index));
+  });
+  $('[data-slot="guide"]').querySelectorAll('.guide-panel').forEach((panel, i) => { panel.hidden = i !== index; });
+}
+
 async function buildGuide() {
   const holder = $('[data-slot="guide"]');
+  const tabs = $('[data-slot="guide-tabs"]');
   holder.replaceChildren();
+  tabs.replaceChildren();
   const builders = { procedure: procedureGuide, sort: sortGuide };
   // A mode with a data file shows its guide even before it is playable, so the steps can be read while the art is made.
-  for (const mode of app.modes.filter((m) => m.data)) {
+  const modes = app.modes.filter((m) => m.data);
+  for (const [index, mode] of modes.entries()) {
     const data = await loadJson(mode.data);
-    holder.append(el('h3', mode.title), ...builders[mode.engine](data), ...sourcesList(data.guide?.sources));
+    const panel = el('section');
+    panel.className = 'guide-panel';
+    panel.setAttribute('role', 'tabpanel');
+    panel.append(el('h3', mode.title), ...builders[mode.engine](data), ...sourcesList(data.guide?.sources));
+    holder.append(panel);
+    const tab = el('button', mode.title);
+    tab.className = 'tab';
+    tab.setAttribute('role', 'tab');
+    tab.addEventListener('click', () => selectGuideTab(index));
+    tabs.append(tab);
   }
+  selectGuideTab(0);
 }
 
 // The Tools screen: one card per tool with its picture, name and what it is used for (data/tools.json).
 async function buildTools() {
   const holder = $('[data-slot="tools"]');
-  const { tools } = await loadJson('data/tools.json');
+  let tools;
+  try {
+    ({ tools } = await loadJson('data/tools.json'));
+  } catch {
+    // Say so, instead of leaving an empty screen the player cannot explain.
+    holder.replaceChildren(el('p', 'The tool list could not load. Check your connection, then refresh the page.'));
+    return;
+  }
   holder.replaceChildren(...tools.map((tool) => {
     const card = el('article');
     card.className = 'tool-card';
