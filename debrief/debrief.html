@@ -43,17 +43,11 @@
     background-image: radial-gradient(rgba(255,255,255,.55) 1.1px, transparent 1.5px); background-size: 9px 9px;
     -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
 
-  /* phone screenshots */
-  .phone { display: block; width: 100%; border-radius: 15px; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
-  figure { margin: 0; }
-  figcaption { font-size: 7.4pt; color: var(--orange); margin-top: 6pt; line-height: 1.25; }
 
   /* ================= PAGE 1: cover ================= */
   #p1 .top-right { position: absolute; right: 0.6in; top: 0.55in; text-align: right; color: var(--orange); font-size: 8.6pt; line-height: 1.25; }
   #p1 .block { position: absolute; left: 0.6in; top: 1.75in; width: 7.3in; height: 8.35in;
     background: linear-gradient(90deg, var(--sage) 0%, #E4B97E 22%, #E99B55 42%, var(--orange) 68%, #E36A1F 100%); }
-  #p1 .phone-a { position: absolute; width: 2.0in; right: 0.85in; top: 0.4in; transform: rotate(3.5deg); }
-  #p1 .phone-b { position: absolute; width: 1.9in; left: 1.55in; top: 0.7in; transform: rotate(-4.5deg); }
   #p1 .title { position: absolute; left: 0.5in; bottom: 0.55in; right: 0.5in; color: #fff; }
   #p1 .title h1 { font-weight: 300; font-size: 46pt; line-height: 0.98; text-transform: uppercase; letter-spacing: -0.5pt; }
   #p1 .title .sub { font-size: 15pt; line-height: 1.25; margin-top: 14pt; }
@@ -71,17 +65,13 @@
   #p2 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.22in; margin-top: 8pt; }
   #p2 .cols h3:first-child { margin-top: 0; }
   #p2 .gray { position: absolute; left: 2.85in; right: 0; bottom: 0; height: 4.1in; background: var(--gray); padding: 0.22in 0.3in 0 0.25in; display: flex; gap: 0.22in; }
-  #p2 .gray figure { width: 1.58in; }
-  #p2 .gray figcaption { max-width: 1.58in; }
-  #p2 .mascot { position: absolute; left: 0.6in; bottom: 0.95in; width: 1.15in; }
+
   #p2 .gray .note { align-self: flex-end; width: 1.9in; color: var(--orange); font-size: 8pt; padding-bottom: 0.55in; }
 
   /* ================= PAGE 3: how it works ================= */
   #p3 .logo-ut { width: 2.35in; }
   #p3 .title-r { position: absolute; right: 0.6in; top: 0.55in; text-align: right; color: var(--orange); font-weight: 300; text-transform: uppercase; font-size: 15pt; line-height: 1.05; }
   #p3 .gray { position: absolute; left: 0; top: 1.75in; width: 2.95in; bottom: 0; background: var(--gray); padding: 0.28in 0 0 0.6in; }
-  #p3 .gray figure { width: 1.62in; }
-  #p3 .gray figure + figure { margin-top: 0.2in; }
   #p3 .running { left: 3.3in; }
   #p3 .main { position: absolute; left: 3.3in; right: 0.6in; top: 1.75in; }
   #p3 .main .headline { font-size: 25pt; }
@@ -96,7 +86,10 @@
   #p3 .lean p { margin-top: 6pt; font-size: 8pt; }
 
   /* ================= PAGE 4: directing the AI ================= */
-  #p4 .main { position: absolute; left: 0.6in; top: 0.7in; width: 4.55in; font-size: 9.4pt; }
+  #p4 .main { position: absolute; left: 0.6in; top: 0.7in; right: 0.6in; font-size: 9.4pt; }
+  #p4 .two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.35in; margin-top: 4pt; }
+  #p4 .two h3:first-child { margin-top: 8pt; }
+  #p4 .main .lead { width: 5.6in; }
   #p4 .main .lead { margin-top: 10pt; }
   #p4 ol { margin: 4pt 0 0; padding: 0; list-style: none; counter-reset: d; }
   #p4 ol li { counter-increment: d; position: relative; padding-left: 17pt; margin-top: 5pt; }
@@ -104,15 +97,11 @@
   #p4 ul.plain { margin: 4pt 0 0; padding-left: 11pt; }
   #p4 ul.plain li { margin-top: 4pt; }
   #p4 b { font-weight: 600; }
+  #p4 .gray-block { position: absolute; left: 0.6in; right: 0.6in; top: 7.8in; bottom: 0.95in; background: var(--gray); }
   #p4 .pull { position: relative; margin: 20pt 0 0 0; padding: 14pt 0 14pt 30pt; }
   #p4 .pull .bars { position: absolute; left: 22pt; top: 0; bottom: 0; width: 120pt; background: var(--yellow); transform: skewX(-38deg); }
   #p4 .pull .bars::after { content: ''; position: absolute; left: 150pt; top: 0; bottom: 0; width: 30pt; background: var(--yellow); }
   #p4 .pull p { position: relative; color: #B84F0A; text-transform: uppercase; font-size: 13pt; line-height: 1.22; width: 3.4in; margin: 0; }
-  #p4 .sidebar { position: absolute; right: 0; top: 0; bottom: 0; width: 2.75in; background: var(--orange); color: #fff; padding: 0.7in 0.5in 0.5in 0.32in; }
-  #p4 .sidebar .dots { top: 0; height: 1.1in; }
-  #p4 .sidebar h2 { position: relative; font-weight: 300; text-transform: uppercase; font-size: 19pt; line-height: 1.05; margin-bottom: 12pt; }
-  #p4 .sidebar .item { font-size: 8.5pt; line-height: 1.38; padding: 9pt 0; border-top: 1px solid rgba(255,255,255,.75); }
-  #p4 .sidebar .item b { font-weight: 600; display: block; margin-bottom: 1pt; }
 
   /* ================= PAGE 5: results and next ================= */
   #p5 .head { position: absolute; left: 0.6in; right: 0.6in; top: 0.7in; }
@@ -151,8 +140,6 @@
   <img class="logo-ut" src="images/ut-logo.png" alt="The University of Texas at Austin">
   <div class="top-right">AET 330T AI Explorations<br>Fall 2026</div>
   <div class="block">
-    <img class="phone phone-b" src="images/sort.png" alt="The sterilization sort screen">
-    <img class="phone phone-a" src="images/filling-wide.png" alt="A filling in progress">
     <div class="title">
       <h1>Going<br>Chairside</h1>
       <p class="sub">A dental procedure study game.<br>Project debrief.</p>
@@ -196,12 +183,7 @@
     </div>
   </div>
 
-  <div class="gray">
-    <figure><img class="phone" src="images/opening.png" alt=""><figcaption>The opening screen.</figcaption></figure>
-    <figure><img class="phone" src="images/filling-wide.png" alt=""><figcaption>Waiting for the next instrument, with the clock running.</figcaption></figure>
-    <figure><img class="phone" src="images/sort.png" alt=""><figcaption>Sterilization: sort each tool into the right bin.</figcaption></figure>
-  </div>
-  <img class="mascot" src="images/tooth-mascot.png" alt="">
+  <div class="gray"></div>
   <div class="running"><b>2</b> Going Chairside · Project debrief</div>
 </section>
 
@@ -210,10 +192,7 @@
   <img class="logo-ut" src="images/ut-logo.png" alt="The University of Texas at Austin">
   <div class="title-r">Going Chairside<br>How it works</div>
 
-  <div class="gray">
-    <figure><img class="phone" src="images/filling-close.png" alt=""><figcaption>Filling, mid-procedure. The close-up changes after every step.</figcaption></figure>
-    <figure><img class="phone" src="images/extraction-close.png" alt=""><figcaption>Extraction uses the same engine and a different data file.</figcaption></figure>
-  </div>
+  <div class="gray"></div>
 
   <div class="main">
     <h1 class="headline"><span class="a">Two engines.</span><span class="b">One set of data files.</span></h1>
@@ -294,6 +273,8 @@
     <h1 class="headline"><span class="a">How I directed</span><span class="b">the AI</span></h1>
     <p class="lead">Claude Code and I built this together. I set the goals and made the design calls. The AI wrote and changed code under my direction, and I played the results myself.</p>
 
+    <div class="two">
+    <div>
     <h3>Five decisions I made</h3>
     <ol>
       <li><b>A study game, not a flight planner.</b> My first idea was a flight route comparer. I set it aside because the route data was too large and too hard to get. The dental game came from a problem I had lived and needed no outside data set.</li>
@@ -303,6 +284,8 @@
       <li><b>Show the tooth.</b> A dentist who playtested said she lost track of where she was in the procedure. The game now zooms into a close-up that changes after each step.</li>
     </ol>
 
+    </div>
+    <div>
     <h3>Where I redirected the AI</h3>
     <ul class="plain">
       <li><b>The hand.</b> The dentist’s hand sat too low until I had it moved so the fingertip lands in the mouth. It is now anchored to the patient, so it lands correctly at any screen size.</li>
@@ -317,18 +300,13 @@
       <li>The dentist lost her place, so the tooth close-up was added.</li>
       <li>Players mistook a clicking pulse in the background music for a timer, so I replaced the track.</li>
     </ul>
+    </div>
+    </div>
 
     <div class="pull"><span class="bars"></span><p>The AI wrote and changed code. The decisions, and the testing, were mine.</p></div>
   </div>
 
-  <div class="sidebar">
-    <div class="dots"></div>
-    <h2>What went wrong</h2>
-    <div class="item"><b>An unfinished file went live.</b> On Dec 7 I asked for my in-progress Crown Prep data file to be committed, and it was pushed without first playing the mode. Its tool pictures did not exist yet, so every tool on the live tray showed as a word. I caught it, and the last working file was restored from version history the same day. The lesson: play every mode before pushing, not just run the tests.</div>
-    <div class="item"><b>Quitting left the screen zoomed in.</b> Quitting a procedure mid close-up left the next one with no patient or hand showing. I found it by playing. A one-line fix now starts every run zoomed out, and a regression test covers it.</div>
-    <div class="item"><b>Content is still draft.</b> Every procedure’s steps and the sterilization routes are marked DRAFT. They come from my own experience and published sources, and no outside reviewer has checked them yet. Some Tools screen descriptions were written by the AI for me to correct and are not yet checked either.</div>
-    <div class="item"><b>Some pictures are placeholders.</b> A few step pictures in each procedure are not drawn yet, so a text label stands in for them.</div>
-  </div>
+  <div class="gray-block"></div>
   <div class="running"><b>4</b> Going Chairside · Project debrief</div>
 </section>
 
