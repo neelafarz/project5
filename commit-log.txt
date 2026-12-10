@@ -1,3 +1,98 @@
+commit bd9f593d16505ed6a303c2074c04c531633e376d
+Author: neelafarz
+Date:   2026-12-09 21:56:23 -0600
+
+Save the earlier edits to the debrief brochure (smaller PDF)
+
+These were uncommitted changes from the previous session, saved here unchanged.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 02bbe1d37e34a74d3db37bb5c75a4f896a84ac23
+Author: neelafarz
+Date:   2026-12-09 21:56:23 -0600
+
+Add the project breakdown brochure (8-page PDF in the UT brochure style)
+
+breakdown.md holds the full text under the template headings, breakdown.html is the brochure layout, and
+breakdown.pdf is exported from it with its images in breakdown/images. It covers the overview and goals, the
+tech stack, the design, how the system works, the process and key decisions, testing and results, the reflection,
+and the credits. Test results were re-run on Dec 9 (rule tests pass, 59 smoke checks pass).
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 08a5f1287f91436f37c266f809c2f1fbf377bacc
+Author: neelafarz
+Date:   2026-12-07 16:43:16 -0600
+
+Add the project debrief brochure (5-page PDF in the UT brochure style)
+
+debrief/debrief.html is the editable source, debrief/debrief.pdf the export, and
+debrief/images holds the game screenshots and logos used on the pages.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 6d9170dfcbac323627c3b51780089c0e43c1b67d
+Author: neelafarz
+Date:   2026-12-07 15:26:05 -0600
+
+Trigger a fresh Pages build
+
+The builds for the two previous pushes were stuck in GitHub's queue after an Actions outage.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit f401e852f9c7350cd0dac78e8d36c109485ac202
+Author: neelafarz
+Date:   2026-12-07 13:26:40 -0600
+
+Add a Future developments section under Credits in Settings
+
+Notes the planned dental education game for kids about brushing and flossing.
+Text lives in data/app.json; the Credits and Future lists share one builder.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit b135eef8744a06fa023e155aa0390ba672339b58
+Author: neelafarz
+Date:   2026-12-07 13:16:01 -0600
+
+Restore the working crown prep data and add the Cleveland Clinic source
+
+The in-progress rewrite pointed at tool pictures that do not exist yet and dropped the
+tray layout, so every tool showed as words. Bring back the previous file (its tray
+pictures all exist) and add the Cleveland Clinic crowns page to Sources.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 6ef8ce2c8c1506b0588e0a2be72aa0ddee15aee7
+Author: neelafarz
+Date:   2026-12-07 13:10:07 -0600
+
+Update the crown prep data and remove its Sources block
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 6bde7970763277fe1f5306978d56dab6f6b78c15
+Author: neelafarz
+Date:   2026-12-07 13:09:28 -0600
+
+Start every procedure in the wide view, so quitting mid close-up no longer breaks the next one
+
+The game screen is shared by all procedures. A run quit during a close-up left the
+scene zoomed in, hiding the patient and hand in the next procedure. Add
+tests/leave.html to cover quitting mid-run and starting another procedure.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
+commit 19d2c9895e7209db0add8c6d92f9ea793dd49778
+Author: neelafarz
+Date:   2026-12-07 02:34:59 -0600
+
+Add the Dec 6 to 7 transcript and refresh the commit log
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+
 commit b3dc4906988ccb7fa065be40cf13c0bdefae3a92
 Author: neelafarz
 Date:   2026-12-07 02:22:37 -0600
